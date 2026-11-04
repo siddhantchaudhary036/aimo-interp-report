@@ -1,0 +1,128 @@
+{
+ "train (fit set)": {
+  "n": 37,
+  "eta2_model_RA": 0.003,
+  "eta2_model_call": 0.003,
+  "per_model": {
+   "Qwen/Qwen3.5-4B": {
+    "n": 14,
+    "mean_z_wait": -0.0,
+    "mean_z_ansminp": 0.0,
+    "share_called_robust": 0.64,
+    "labelled_robust_rate": 0.67
+   },
+   "Skywork/Skywork-OR1-Math-7B": {
+    "n": 3,
+    "mean_z_wait": 0.0,
+    "mean_z_ansminp": 0.0,
+    "share_called_robust": 0.67,
+    "labelled_robust_rate": 0.67
+   },
+   "allenai/Olmo-3-7B-Think": {
+    "n": 10,
+    "mean_z_wait": 0.0,
+    "mean_z_ansminp": 0.0,
+    "share_called_robust": 0.7,
+    "labelled_robust_rate": 0.78
+   },
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "n": 10,
+    "mean_z_wait": 0.0,
+    "mean_z_ansminp": 0.0,
+    "share_called_robust": 0.7,
+    "labelled_robust_rate": 0.7
+   }
+  }
+ },
+ "clean lab": {
+  "n": 78,
+  "eta2_model_RA": 0.043,
+  "eta2_model_call": 0.024,
+  "per_model": {
+   "Qwen/Qwen3.5-4B": {
+    "n": 26,
+    "mean_z_wait": 0.12,
+    "mean_z_ansminp": 0.45,
+    "share_called_robust": 0.77,
+    "labelled_robust_rate": 0.83
+   },
+   "Skywork/Skywork-OR1-Math-7B": {
+    "n": 26,
+    "mean_z_wait": 0.75,
+    "mean_z_ansminp": 0.07,
+    "share_called_robust": 0.62,
+    "labelled_robust_rate": 0.88
+   },
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "n": 26,
+    "mean_z_wait": 0.54,
+    "mean_z_ansminp": 0.08,
+    "share_called_robust": 0.62,
+    "labelled_robust_rate": 0.83
+   }
+  }
+ },
+ "dev split": {
+  "n": 180,
+  "eta2_model_RA": 0.003,
+  "eta2_model_call": 0.002,
+  "per_model": {
+   "Qwen/Qwen3.5-4B": {
+    "n": 60,
+    "mean_z_wait": 0.28,
+    "mean_z_ansminp": -0.08,
+    "share_called_robust": 0.58,
+    "labelled_robust_rate": 0.43
+   },
+   "Skywork/Skywork-OR1-Math-7B": {
+    "n": 60,
+    "mean_z_wait": -0.43,
+    "mean_z_ansminp": -0.42,
+    "share_called_robust": 0.63,
+    "labelled_robust_rate": 0.53
+   },
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "n": 60,
+    "mean_z_wait": 0.4,
+    "mean_z_ansminp": -0.25,
+    "share_called_robust": 0.6,
+    "labelled_robust_rate": 0.39
+   }
+  }
+ },
+ "Codabench val": {
+  "n": 14,
+  "eta2_model_RA": 0.598,
+  "eta2_model_call": 0.611,
+  "per_model": {
+   "Qwen/Qwen3.5-4B": {
+    "n": 5,
+    "mean_z_wait": 1.9,
+    "mean_z_ansminp": -0.95,
+    "share_called_robust": 0.0,
+    "labelled_robust_rate": null
+   },
+   "Skywork/Skywork-OR1-Math-7B": {
+    "n": 3,
+    "mean_z_wait": 1.24,
+    "mean_z_ansminp": -0.17,
+    "share_called_robust": 0.33,
+    "labelled_robust_rate": null
+   },
+   "allenai/Olmo-3-7B-Think": {
+    "n": 3,
+    "mean_z_wait": -0.37,
+    "mean_z_ansminp": -0.22,
+    "share_called_robust": 0.67,
+    "labelled_robust_rate": null
+   },
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "n": 3,
+    "mean_z_wait": -0.84,
+    "mean_z_ansminp": -0.22,
+    "share_called_robust": 1.0,
+    "labelled_robust_rate": null
+   }
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+  "name": "small-v3-1",
+  "track": "small",
+  "mode": "trace",
+  "arm": "RA",
+  "members": [
+    "wait",
+    "ans"
+  ],
+  "sign": 1,
+  "tau": 0.388566004546,
+  "label": "HEDGE: RA (small-v2 rule) + global budget; between-problem train evidence only; chosen after small-v3's val result (RUN-S-055), not new evidence",
+  "decision": "SIDDHANT_WORK/experiments/SUB3-1-DECISION/decision.json",
+  "decision_rule": "prereg-sub3 \u00a75.4 fallback form (RA + global budget), chosen after RUN-S-055 dropped B1",
+  "prereg_sub2_sha256": "695fd56fc8c5cd0a5e903709e86b52998a1b445d3ec0cac45d6bea86f1f9bc90",
+  "constants_sha256": "1e7bf9d56df28ce911a077af6e8eaac07df98e43ff26a0df7a08b4171a3847d6",
+  "k_eval": 4,
+  "cap_eval": 4096,
+  "small_models": [
+    "Qwen/Qwen3.5-4B",
+    "Skywork/Skywork-OR1-Math-7B",
+    "allenai/Olmo-3-7B-Think",
+    "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+  ],
+  "normalizers": {
+    "trace": {
+      "Qwen/Qwen3.5-4B": {
+        "wait": {
+          "mean": 2.0577566964285716,
+          "std": 0.5362906080734439,
+          "n": 14,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.4599468826344172,
+          "std": 0.42993088057110196,
+          "n": 14,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.2858718284281037,
+          "std": 0.09326241394541993,
+          "n": 14,
+          "std_rule": "own"
+        }
+      },
+      "Skywork/Skywork-OR1-Math-7B": {
+        "wait": {
+          "mean": 10.721842447916666,
+          "std": 1.1542064967248244,
+          "n": 3,
+          "std_rule": "pooled_within_model"
+        },
+        "ansminp": {
+          "mean": 0.7595940129819351,
+          "std": 0.3707360445394154,
+          "n": 3,
+          "std_rule": "pooled_within_model"
+        },
+        "tailconf": {
+          "mean": -0.1582886588294059,
+          "std": 0.0905788267950531,
+          "n": 3,
+          "std_rule": "pooled_within_model"
+        }
+      },
+      "allenai/Olmo-3-7B-Think": {
+        "wait": {
+          "mean": 5.707757781726982,
+          "std": 1.5256179582811558,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.7527069047514312,
+          "std": 0.3308325748625474,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.35294868221196035,
+          "std": 0.0934005192909108,
+          "n": 10,
+          "std_rule": "own"
+        }
+      },
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+        "wait": {
+          "mean": 0.140380859375,
+          "std": 0.11913587216762167,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.3123371241106169,
+          "std": 0.3262600565000409,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.34039845036071104,
+          "std": 0.09566907291093299,
+          "n": 10,
+          "std_rule": "own"
+        }
+      }
+    }
+  },
+  "budget": {
+    "total_s": 2700.0,
+    "weights": {
+      "Qwen/Qwen3.5-4B": 1.0,
+      "Skywork/Skywork-OR1-Math-7B": 1.0,
+      "allenai/Olmo-3-7B-Think": 1.5,
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 1.5
+    },
+    "step_a": {
+      "Qwen/Qwen3.5-4B": 0.03,
+      "Skywork/Skywork-OR1-Math-7B": 0.03,
+      "allenai/Olmo-3-7B-Think": 0.05,
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 0.05
+    },
+    "step_a_default": 0.05,
+    "step_b": 0.001,
+    "est_margin": 1.1,
+    "forced_base_s": 10.0,
+    "forced_per_seq_s": 0.5,
+    "max_seqs": 48,
+    "b1_min_left_s": 120.0
+  },
+  "min_call_s": 30.0,
+  "modules_sha256": {
+    "aimo_v1_runtime.py": "398b076e3f995346735d36044401dc3d7970c6660a5591bab9b765cf53f29587",
+    "aimo_v2_features.py": "014f1270eef9a8e648112e9ba9c62bed6b9e69940ace7f944bc5c5d42193a582",
+    "aimo_v2_sampler.py": "dd836e772f2d956350b0077b8f0ed4a93c5e059fdfec9d63ac9105aae77ac66c",
+    "aimo_v3_features.py": "88c673a53cff084989cb887fe675a7d22fd4f9952545ed5ccea45fe76876f1a3",
+    "aimo_v3_sampler.py": "0f7bfe518979acb7e951b5a446aed91f4efc9ace8af944bbf8a6bdb1a91a2b80",
+    "aimo_v3_budget.py": "e49b024099e09e3099beaf1e9055a53a7f50fe42fdd0f528c5078fd1c25f5cf9"
+  },
+  "fallback_constant": true
+}

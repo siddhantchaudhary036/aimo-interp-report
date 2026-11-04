@@ -1,0 +1,20 @@
+{
+  "schema": "small-v4 decision v1",
+  "created": "2026-10-13T10:23:14",
+  "ship": "RA-refit",
+  "tau": 0.49278798937,
+  "constants_sha256": "07249bea2c59be2d9fa2b46e727e0e8dc09a9386f7fefe540b2ef70772dcadc3",
+  "rejected": {
+    "RT": "T5 member is a per-model constant at the 4k window (offset rule, lesson 2026-10-12)",
+    "RAT": "same"
+  },
+  "evidence": {
+    "heldout_RA_frozen": "AUROC 0.627 [0.46, 0.77], WPA 0.714 on 7 problems (RUN-S-063..065)",
+    "lofo_pooled": {
+      "problem_balanced_accuracy": 0.6098484848484849,
+      "class_balanced_pb_acc": 0.624973544973545,
+      "accuracy": 0.5934065934065934,
+      "auroc": 0.6425438596491229
+    }
+  }
+}

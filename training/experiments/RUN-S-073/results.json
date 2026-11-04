@@ -1,0 +1,88 @@
+{
+ "run_id": "RUN-S-073",
+ "recipe": "REC-S-065",
+ "created": "2026-10-14T08:55:29",
+ "prereg_sha256": "e0560f8c43863e5d0b96a7011af4244750589c956b1d5db9455ff22336d7faf8",
+ "arm": "V",
+ "dev_wpa": {
+  "V": {
+   "wpa": 0.7,
+   "p": 0.0404,
+   "n_problems": 20
+  },
+  "VA": {
+   "wpa": 0.65,
+   "p": 0.103,
+   "n_problems": 20
+  },
+  "agree": {
+   "wpa": 0.6625,
+   "p": 0.0414,
+   "n_problems": 20
+  },
+  "RA": {
+   "wpa": 0.5,
+   "p": 0.5435,
+   "n_problems": 20
+  }
+ },
+ "dev_auroc": {
+  "V": 0.6155247813411079,
+  "VA": 0.6712827988338192,
+  "agree": 0.652332361516035
+ },
+ "train": {
+  "tau": 0.119826407399,
+  "fold_taus": [
+   0.119826,
+   0.180167,
+   0.119826,
+   0.119826,
+   0.119826,
+   0.180167,
+   0.119826,
+   0.079233,
+   0.119826,
+   0.119826,
+   0.119826,
+   0.119826,
+   0.180167,
+   0.240509,
+   0.119826,
+   0.119826,
+   0.180167,
+   0.119826,
+   0.119826
+  ],
+  "lofo_pb_acc": 0.7061,
+  "lofo_cb_pb_acc": 0.6855,
+  "auroc": 0.7625,
+  "n": 34,
+  "always_true_pb": 0.6316
+ },
+ "label_positive_rate": 0.7059,
+ "share_predicted_robust": {
+  "train": {
+   "Qwen/Qwen3.5-4B": 0.786,
+   "Skywork/Skywork-OR1-Math-7B": 1.0,
+   "allenai/Olmo-3-7B-Think": 0.5,
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 0.6
+  },
+  "dev": {
+   "Qwen/Qwen3.5-4B": 0.383,
+   "Skywork/Skywork-OR1-Math-7B": 0.233,
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 0.2
+  }
+ },
+ "offset": {
+  "pooled_mean": 0.1221,
+  "within_sd": 0.1416,
+  "model_offset_in_sd": {
+   "Qwen/Qwen3.5-4B": 0.243,
+   "Skywork/Skywork-OR1-Math-7B": -0.131,
+   "allenai/Olmo-3-7B-Think": 0.448,
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": -0.204
+  },
+  "passed": false
+ }
+}

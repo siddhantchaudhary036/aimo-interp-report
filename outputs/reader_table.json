@@ -1,0 +1,1998 @@
+{
+ "datasets": {
+  "dev": {
+   "n_labelled": 105,
+   "n_problems": 57,
+   "n_mixed": 20,
+   "rows_in_mixed_problems": 46,
+   "robust_rate": 0.467,
+   "label_variance_between_problems": 0.579
+  },
+  "lab": {
+   "n_labelled": 57,
+   "n_problems": 25,
+   "n_mixed": 7,
+   "rows_in_mixed_problems": 18,
+   "robust_rate": 0.842,
+   "label_variance_between_problems": 0.45
+  },
+  "train": {
+   "n_labelled": 34,
+   "n_problems": 19,
+   "n_mixed": 0,
+   "rows_in_mixed_problems": 0,
+   "robust_rate": 0.706,
+   "label_variance_between_problems": 1.0
+  }
+ },
+ "rows": [
+  {
+   "dataset": "dev",
+   "reader": "agree",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.6649052478134111,
+   "auroc_problem_mean": 0.6206268221574344,
+   "auroc_ci": [
+    0.5425351383349191,
+    0.7740385730572095
+   ],
+   "n_mixed": 20,
+   "wpa": 0.725,
+   "wpa_ci": [
+    0.525,
+    0.9
+   ],
+   "wpa_p": 0.0192980701929807,
+   "auroc_raw": 0.652332361516035,
+   "wpa_raw": 0.6625,
+   "wpa_p_holm": 0.0964903509649035
+  },
+  {
+   "dataset": "dev",
+   "reader": "wait",
+   "family": "E1 trace scalars",
+   "sign": -1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.39559037900874633,
+   "auroc_problem_mean": 0.38684402332361517,
+   "auroc_ci": [
+    0.29372425236820865,
+    0.5003791677961507
+   ],
+   "n_mixed": 20,
+   "wpa": 0.45,
+   "wpa_ci": [
+    0.27437500000000004,
+    0.65
+   ],
+   "wpa_p": 0.7327267273272673,
+   "auroc_raw": 0.40196793002915454,
+   "wpa_raw": 0.325,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "ansminp",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5885568513119533,
+   "auroc_problem_mean": 0.5670553935860059,
+   "auroc_ci": [
+    0.4607864741250835,
+    0.7028957528957529
+   ],
+   "n_mixed": 20,
+   "wpa": 0.625,
+   "wpa_ci": [
+    0.425,
+    0.825
+   ],
+   "wpa_p": 0.1441855814418558,
+   "auroc_raw": 0.6282798833819242,
+   "wpa_raw": 0.7,
+   "wpa_p_holm": 0.5767423257674232
+  },
+  {
+   "dataset": "dev",
+   "reader": "tailconf",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.41508746355685133,
+   "auroc_problem_mean": 0.446064139941691,
+   "auroc_ci": [
+    0.30793829894595204,
+    0.5231539089994972
+   ],
+   "n_mixed": 20,
+   "wpa": 0.375,
+   "wpa_ci": [
+    0.2,
+    0.575
+   ],
+   "wpa_p": 0.904009599040096,
+   "auroc_raw": 0.5014577259475219,
+   "wpa_raw": 0.675,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "finished",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 61,
+   "n_problems": 48,
+   "auroc": 0.5559139784946237,
+   "auroc_problem_mean": 0.5521505376344086,
+   "auroc_ci": [
+    0.45472098214285717,
+    0.6606350267379678
+   ],
+   "n_mixed": 7,
+   "wpa": 0.7142857142857143,
+   "wpa_ci": [
+    0.42857142857142855,
+    1.0
+   ],
+   "wpa_p": 0.22807719228077192,
+   "auroc_raw": 0.5526603498542274,
+   "wpa_raw": 0.5375,
+   "wpa_p_holm": 0.6842315768423157
+  },
+  {
+   "dataset": "dev",
+   "reader": "RA",
+   "family": "Shipped reader (small-v3-1)",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.46282798833819244,
+   "auroc_problem_mean": 0.4642857142857143,
+   "auroc_ci": [
+    0.3537200453679934,
+    0.5732498860788333
+   ],
+   "n_mixed": 20,
+   "wpa": 0.45,
+   "wpa_ci": [
+    0.25,
+    0.6506249999999966
+   ],
+   "wpa_p": 0.7206279372062794,
+   "auroc_raw": 0.4712099125364432,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 0.7206279372062794
+  },
+  {
+   "dataset": "dev",
+   "reader": "qwen_J10",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5047376093294461,
+   "auroc_problem_mean": 0.49744897959183676,
+   "auroc_ci": [
+    0.39141399145351136,
+    0.6165679298582241
+   ],
+   "n_mixed": 20,
+   "wpa": 0.55,
+   "wpa_ci": [
+    0.35,
+    0.75
+   ],
+   "wpa_p": 0.3578642135786421,
+   "auroc_raw": 0.5247813411078717,
+   "wpa_raw": 0.525,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "qwen_Jx",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5211370262390671,
+   "auroc_problem_mean": 0.48505830903790087,
+   "auroc_ci": [
+    0.39940635451505013,
+    0.6514067646952255
+   ],
+   "n_mixed": 20,
+   "wpa": 0.575,
+   "wpa_ci": [
+    0.35,
+    0.775
+   ],
+   "wpa_p": 0.282971702829717,
+   "auroc_raw": 0.5513848396501457,
+   "wpa_raw": 0.525,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "qwen_Jp",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.4897959183673469,
+   "auroc_problem_mean": 0.5193148688046647,
+   "auroc_ci": [
+    0.38083194240645635,
+    0.5951625829839272
+   ],
+   "n_mixed": 20,
+   "wpa": 0.45,
+   "wpa_ci": [
+    0.25,
+    0.6506249999999966
+   ],
+   "wpa_p": 0.7221277872212779,
+   "auroc_raw": 0.5021865889212828,
+   "wpa_raw": 0.45,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "qwen_V",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.4737609329446064,
+   "auroc_problem_mean": 0.5193148688046647,
+   "auroc_ci": [
+    0.36104877374147154,
+    0.5763355342136854
+   ],
+   "n_mixed": 20,
+   "wpa": 0.375,
+   "wpa_ci": [
+    0.2,
+    0.575
+   ],
+   "wpa_p": 0.9032096790320968,
+   "auroc_raw": 0.48505830903790087,
+   "wpa_raw": 0.4,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_J10",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5951166180758017,
+   "auroc_problem_mean": 0.5721574344023324,
+   "auroc_ci": [
+    0.47519046680556337,
+    0.705440596582736
+   ],
+   "n_mixed": 20,
+   "wpa": 0.625,
+   "wpa_ci": [
+    0.425,
+    0.825
+   ],
+   "wpa_p": 0.14928507149285072,
+   "auroc_raw": 0.5969387755102041,
+   "wpa_raw": 0.6,
+   "wpa_p_holm": 0.197980201979802
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_Jx",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.577259475218659,
+   "auroc_problem_mean": 0.5561224489795918,
+   "auroc_ci": [
+    0.46110972683647106,
+    0.6894217531676413
+   ],
+   "n_mixed": 20,
+   "wpa": 0.65,
+   "wpa_ci": [
+    0.45,
+    0.85
+   ],
+   "wpa_p": 0.097990200979902,
+   "auroc_raw": 0.5779883381924198,
+   "wpa_raw": 0.55,
+   "wpa_p_holm": 0.197980201979802
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_Jp",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.619533527696793,
+   "auroc_problem_mean": 0.6118804664723032,
+   "auroc_ci": [
+    0.5102469604863221,
+    0.7267036372462335
+   ],
+   "n_mixed": 20,
+   "wpa": 0.675,
+   "wpa_ci": [
+    0.5,
+    0.85
+   ],
+   "wpa_p": 0.0608939106089391,
+   "auroc_raw": 0.6137026239067055,
+   "wpa_raw": 0.675,
+   "wpa_p_holm": 0.197980201979802
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_V",
+   "family": "Shipped reader (small-j1)",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.6286443148688047,
+   "auroc_problem_mean": 0.619533527696793,
+   "auroc_ci": [
+    0.5207699843260188,
+    0.7297655825178835
+   ],
+   "n_mixed": 20,
+   "wpa": 0.625,
+   "wpa_ci": [
+    0.425,
+    0.825
+   ],
+   "wpa_p": 0.14828517148285172,
+   "auroc_raw": 0.6155247813411079,
+   "wpa_raw": 0.7,
+   "wpa_p_holm": 0.14828517148285172
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_S1",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.6311953352769679,
+   "auroc_problem_mean": 0.619533527696793,
+   "auroc_ci": [
+    0.5131336242807675,
+    0.7313497039359108
+   ],
+   "n_mixed": 20,
+   "wpa": 0.7,
+   "wpa_ci": [
+    0.5,
+    0.875
+   ],
+   "wpa_p": 0.0395960403959604,
+   "auroc_raw": 0.6144314868804664,
+   "wpa_raw": 0.7,
+   "wpa_p_holm": 0.197980201979802
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_S2",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5983965014577259,
+   "auroc_problem_mean": 0.5575801749271136,
+   "auroc_ci": [
+    0.49623730787075593,
+    0.6982491808974216
+   ],
+   "n_mixed": 20,
+   "wpa": 0.7,
+   "wpa_ci": [
+    0.5,
+    0.875
+   ],
+   "wpa_p": 0.0400959904009599,
+   "auroc_raw": 0.6082361516034985,
+   "wpa_raw": 0.8,
+   "wpa_p_holm": 0.197980201979802
+  },
+  {
+   "dataset": "dev",
+   "reader": "R1",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.597667638483965,
+   "auroc_problem_mean": 0.6293731778425656,
+   "auroc_ci": [
+    0.48799207217058505,
+    0.7091625202365612
+   ],
+   "n_mixed": 20,
+   "wpa": 0.625,
+   "wpa_ci": [
+    0.425,
+    0.825
+   ],
+   "wpa_p": 0.1421857814218578,
+   "auroc_raw": 0.5885568513119533,
+   "wpa_raw": 0.475,
+   "wpa_p_holm": 0.9953004699530047
+  },
+  {
+   "dataset": "dev",
+   "reader": "R2",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.44533527696793,
+   "auroc_problem_mean": 0.42674927113702626,
+   "auroc_ci": [
+    0.3400047558336436,
+    0.5627737600459694
+   ],
+   "n_mixed": 20,
+   "wpa": 0.45,
+   "wpa_ci": [
+    0.25,
+    0.65
+   ],
+   "wpa_p": 0.7198280171982802,
+   "auroc_raw": 0.48760932944606417,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "R3",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5207725947521866,
+   "auroc_problem_mean": 0.48250728862973763,
+   "auroc_ci": [
+    0.40620716067153473,
+    0.6410292535584242
+   ],
+   "n_mixed": 20,
+   "wpa": 0.6,
+   "wpa_ci": [
+    0.375,
+    0.8
+   ],
+   "wpa_p": 0.202979702029797,
+   "auroc_raw": 0.5287900874635568,
+   "wpa_raw": 0.575,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "kl_distractor",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.42091836734693877,
+   "auroc_problem_mean": 0.43112244897959184,
+   "auroc_ci": [
+    0.30677064241202345,
+    0.5345456883200373
+   ],
+   "n_mixed": 20,
+   "wpa": 0.425,
+   "wpa_ci": [
+    0.225,
+    0.65
+   ],
+   "wpa_p": 0.8005199480051994,
+   "auroc_raw": 0.45954810495626824,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "kl_rephrase",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5251457725947521,
+   "auroc_problem_mean": 0.5138483965014577,
+   "auroc_ci": [
+    0.4239912344248044,
+    0.624823032547815
+   ],
+   "n_mixed": 20,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.275,
+    0.7
+   ],
+   "wpa_p": 0.5500449955004499,
+   "auroc_raw": 0.521865889212828,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "gdrop_distractor",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.49088921282798836,
+   "auroc_problem_mean": 0.5579446064139941,
+   "auroc_ci": [
+    0.39792204105293727,
+    0.5859972825893522
+   ],
+   "n_mixed": 20,
+   "wpa": 0.325,
+   "wpa_ci": [
+    0.15,
+    0.525
+   ],
+   "wpa_p": 0.9642035796420358,
+   "auroc_raw": 0.4588192419825073,
+   "wpa_raw": 0.3,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "gdrop_rephrase",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.47667638483965014,
+   "auroc_problem_mean": 0.5098396501457726,
+   "auroc_ci": [
+    0.3665927803238218,
+    0.5803455284552845
+   ],
+   "n_mixed": 20,
+   "wpa": 0.425,
+   "wpa_ci": [
+    0.225,
+    0.625
+   ],
+   "wpa_p": 0.7927207279272073,
+   "auroc_raw": 0.45954810495626824,
+   "wpa_raw": 0.3,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "acc4k",
+   "family": "Difficulty reference",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5703352769679301,
+   "auroc_problem_mean": 0.5925655976676385,
+   "auroc_ci": [
+    0.454965066700439,
+    0.6859076720310766
+   ],
+   "n_mixed": 20,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.25,
+    0.7
+   ],
+   "wpa_p": 0.545945405459454,
+   "auroc_raw": 0.5526603498542274,
+   "wpa_raw": 0.5125,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "noise_risk",
+   "family": "Difficulty reference",
+   "sign": -1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.47430758017492713,
+   "auroc_problem_mean": 0.41836734693877553,
+   "auroc_ci": [
+    0.3598266317016317,
+    0.586165254237288
+   ],
+   "n_mixed": 20,
+   "wpa": 0.55,
+   "wpa_ci": [
+    0.35,
+    0.75
+   ],
+   "wpa_p": 0.36096390360963904,
+   "auroc_raw": 0.4987244897959184,
+   "wpa_raw": 0.5625,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_Q1",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.577259475218659,
+   "auroc_problem_mean": 0.6206268221574344,
+   "auroc_ci": [
+    0.46864447491776684,
+    0.6809167805058681
+   ],
+   "n_mixed": 20,
+   "wpa": 0.525,
+   "wpa_ci": [
+    0.325,
+    0.75
+   ],
+   "wpa_p": 0.45945405459454053,
+   "auroc_raw": 0.5951166180758017,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_Q2",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.6166180758017493,
+   "auroc_problem_mean": 0.6253644314868805,
+   "auroc_ci": [
+    0.5097887784061906,
+    0.7138090351312957
+   ],
+   "n_mixed": 20,
+   "wpa": 0.55,
+   "wpa_ci": [
+    0.35,
+    0.75
+   ],
+   "wpa_p": 0.36206379362063795,
+   "auroc_raw": 0.6297376093294461,
+   "wpa_raw": 0.55,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "oss_Q3",
+   "family": "Difficulty reference",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.592930029154519,
+   "auroc_problem_mean": 0.592930029154519,
+   "auroc_ci": [
+    0.4729185529893394,
+    0.7142693065405831
+   ],
+   "n_mixed": 20,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.5,
+    0.5
+   ],
+   "wpa_p": 1.0,
+   "auroc_raw": 0.592930029154519,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "qwen_Q1",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5408163265306123,
+   "auroc_problem_mean": 0.5462827988338192,
+   "auroc_ci": [
+    0.41798592599515627,
+    0.6517590777796275
+   ],
+   "n_mixed": 20,
+   "wpa": 0.475,
+   "wpa_ci": [
+    0.25,
+    0.675
+   ],
+   "wpa_p": 0.6367363263673632,
+   "auroc_raw": 0.5462827988338192,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "qwen_Q2",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5506559766763849,
+   "auroc_problem_mean": 0.5433673469387755,
+   "auroc_ci": [
+    0.43926585462467815,
+    0.6517914377289377
+   ],
+   "n_mixed": 20,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.3,
+    0.725
+   ],
+   "wpa_p": 0.5531446855314468,
+   "auroc_raw": 0.559402332361516,
+   "wpa_raw": 0.6,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "qwen_Q3",
+   "family": "Difficulty reference",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.7201166180758017,
+   "auroc_problem_mean": 0.7201166180758017,
+   "auroc_ci": [
+    0.6196033329877669,
+    0.8127525629797537
+   ],
+   "n_mixed": 20,
+   "wpa": 0.55,
+   "wpa_ci": [
+    0.35,
+    0.75
+   ],
+   "wpa_p": 0.35706429357064295,
+   "auroc_raw": 0.7197521865889213,
+   "wpa_raw": 0.475,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "dev",
+   "reader": "probe",
+   "family": "Hidden-state probe (target model)",
+   "sign": 1,
+   "n": 105,
+   "n_problems": 57,
+   "auroc": 0.5878279883381924,
+   "auroc_problem_mean": 0.625,
+   "auroc_ci": [
+    0.4793627705627706,
+    0.6910609667598853
+   ],
+   "n_mixed": 20,
+   "wpa": 0.575,
+   "wpa_ci": [
+    0.35,
+    0.775
+   ],
+   "wpa_p": 0.27177282271772824,
+   "auroc_raw": 0.5564868804664723,
+   "wpa_raw": 0.45,
+   "wpa_p_holm": 0.27177282271772824
+  },
+  {
+   "dataset": "lab",
+   "reader": "agree",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5625,
+   "auroc_problem_mean": 0.5439814814814815,
+   "auroc_ci": [
+    0.3333333333333333,
+    0.774351809436555
+   ],
+   "n_mixed": 7,
+   "wpa": 0.6428571428571429,
+   "wpa_ci": [
+    0.2857142857142857,
+    0.9285714285714286
+   ],
+   "wpa_p": 0.260973902609739,
+   "auroc_raw": 0.5520833333333334,
+   "wpa_raw": 0.6071428571428571,
+   "wpa_p_holm": 0.782921707829217
+  },
+  {
+   "dataset": "lab",
+   "reader": "wait",
+   "family": "E1 trace scalars",
+   "sign": -1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5625,
+   "auroc_problem_mean": 0.5381944444444444,
+   "auroc_ci": [
+    0.35932519816437214,
+    0.7524384057971013
+   ],
+   "n_mixed": 7,
+   "wpa": 0.6428571428571429,
+   "wpa_ci": [
+    0.2857142857142857,
+    0.9285714285714286
+   ],
+   "wpa_p": 0.2743725627437256,
+   "auroc_raw": 0.49074074074074076,
+   "wpa_raw": 0.2857142857142857,
+   "wpa_p_holm": 0.782921707829217
+  },
+  {
+   "dataset": "lab",
+   "reader": "ansminp",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.6527777777777778,
+   "auroc_problem_mean": 0.4826388888888889,
+   "auroc_ci": [
+    0.4444444444444444,
+    0.8312617867504836
+   ],
+   "n_mixed": 7,
+   "wpa": 0.7857142857142857,
+   "wpa_ci": [
+    0.5,
+    1.0
+   ],
+   "wpa_p": 0.073992600739926,
+   "auroc_raw": 0.6736111111111112,
+   "wpa_raw": 0.8571428571428571,
+   "wpa_p_holm": 0.36996300369963
+  },
+  {
+   "dataset": "lab",
+   "reader": "tailconf",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5069444444444444,
+   "auroc_problem_mean": 0.5034722222222222,
+   "auroc_ci": [
+    0.2943181818181818,
+    0.7464230650632128
+   ],
+   "n_mixed": 7,
+   "wpa": 0.42857142857142855,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.7142857142857143
+   ],
+   "wpa_p": 0.7248275172482752,
+   "auroc_raw": 0.5393518518518519,
+   "wpa_raw": 0.5714285714285714,
+   "wpa_p_holm": 0.782921707829217
+  },
+  {
+   "dataset": "lab",
+   "reader": "finished",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 16,
+   "n_problems": 16,
+   "auroc": 0.03571428571428571,
+   "auroc_problem_mean": 0.03571428571428571,
+   "auroc_ci": [
+    0.0,
+    0.13333333333333333
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.4074074074074074,
+   "wpa_raw": 0.35714285714285715
+  },
+  {
+   "dataset": "lab",
+   "reader": "t5",
+   "family": "E1 trace scalars",
+   "sign": -1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.6481481481481481,
+   "auroc_problem_mean": 0.4224537037037037,
+   "auroc_ci": [
+    0.47915625,
+    0.8071961393252953
+   ],
+   "n_mixed": 7,
+   "wpa": 0.7142857142857143,
+   "wpa_ci": [
+    0.42857142857142855,
+    0.9285714285714286
+   ],
+   "wpa_p": 0.15108489151084892,
+   "auroc_raw": 0.5636574074074074,
+   "wpa_raw": 0.6428571428571429,
+   "wpa_p_holm": 0.6043395660433957
+  },
+  {
+   "dataset": "lab",
+   "reader": "RA",
+   "family": "Shipped reader (small-v3-1)",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.6064814814814815,
+   "auroc_problem_mean": 0.53125,
+   "auroc_ci": [
+    0.42528066378066376,
+    0.7775252525252525
+   ],
+   "n_mixed": 7,
+   "wpa": 0.6428571428571429,
+   "wpa_ci": [
+    0.2857142857142857,
+    0.9285714285714286
+   ],
+   "wpa_p": 0.2646735326467353,
+   "auroc_raw": 0.6273148148148148,
+   "wpa_raw": 0.7142857142857143,
+   "wpa_p_holm": 0.2646735326467353
+  },
+  {
+   "dataset": "lab",
+   "reader": "qwen_J10",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5208333333333334,
+   "auroc_problem_mean": 0.5127314814814815,
+   "auroc_ci": [
+    0.3111797266076242,
+    0.7369897959183671
+   ],
+   "n_mixed": 7,
+   "wpa": 0.42857142857142855,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.7142857142857143
+   ],
+   "wpa_p": 0.7271272872712728,
+   "auroc_raw": 0.5162037037037037,
+   "wpa_raw": 0.6428571428571429,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "qwen_Jx",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5555555555555556,
+   "auroc_problem_mean": 0.5821759259259259,
+   "auroc_ci": [
+    0.3194212962962963,
+    0.7751984126984123
+   ],
+   "n_mixed": 7,
+   "wpa": 0.35714285714285715,
+   "wpa_ci": [
+    0.07142857142857142,
+    0.7142857142857143
+   ],
+   "wpa_p": 0.8448155184481552,
+   "auroc_raw": 0.5300925925925926,
+   "wpa_raw": 0.35714285714285715,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "qwen_Jp",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.44907407407407407,
+   "auroc_problem_mean": 0.4224537037037037,
+   "auroc_ci": [
+    0.26385732323232325,
+    0.6406959965099499
+   ],
+   "n_mixed": 7,
+   "wpa": 0.35714285714285715,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.6428571428571429
+   ],
+   "wpa_p": 0.8493150684931506,
+   "auroc_raw": 0.44675925925925924,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "qwen_V",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.3888888888888889,
+   "auroc_problem_mean": 0.3784722222222222,
+   "auroc_ci": [
+    0.21842925048807402,
+    0.596213942307692
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5714285714285714,
+   "wpa_ci": [
+    0.28392857142857153,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.4213578642135786,
+   "auroc_raw": 0.4166666666666667,
+   "wpa_raw": 0.7142857142857143,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_J10",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5300925925925926,
+   "auroc_problem_mean": 0.5497685185185185,
+   "auroc_ci": [
+    0.2973308535236755,
+    0.7678914835164834
+   ],
+   "n_mixed": 7,
+   "wpa": 0.2857142857142857,
+   "wpa_ci": [
+    0.0,
+    0.5714285714285714
+   ],
+   "wpa_p": 0.9288071192880712,
+   "auroc_raw": 0.5069444444444444,
+   "wpa_raw": 0.42857142857142855,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_Jx",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5208333333333334,
+   "auroc_problem_mean": 0.5659722222222222,
+   "auroc_ci": [
+    0.29269867037724184,
+    0.7291761363636363
+   ],
+   "n_mixed": 7,
+   "wpa": 0.2857142857142857,
+   "wpa_ci": [
+    0.0,
+    0.5714285714285714
+   ],
+   "wpa_p": 0.9276072392760724,
+   "auroc_raw": 0.4976851851851852,
+   "wpa_raw": 0.2857142857142857,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_Jp",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5069444444444444,
+   "auroc_problem_mean": 0.48032407407407407,
+   "auroc_ci": [
+    0.2931060606060606,
+    0.7101533882783881
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5714285714285714,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8607142857142662
+   ],
+   "wpa_p": 0.4223577642235776,
+   "auroc_raw": 0.4583333333333333,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_V",
+   "family": "Shipped reader (small-j1)",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.4930555555555556,
+   "auroc_problem_mean": 0.4756944444444444,
+   "auroc_ci": [
+    0.294781037414966,
+    0.6934919579533939
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.5763423657634237,
+   "auroc_raw": 0.48842592592592593,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 0.5763423657634237
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_S1",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5231481481481481,
+   "auroc_problem_mean": 0.49421296296296297,
+   "auroc_ci": [
+    0.3333333333333333,
+    0.7094117647058823
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.5817418258174183,
+   "auroc_raw": 0.5115740740740741,
+   "wpa_raw": 0.5714285714285714,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_S2",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.4675925925925926,
+   "auroc_problem_mean": 0.33449074074074076,
+   "auroc_ci": [
+    0.23635732323232322,
+    0.6819974464463041
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.5840415958404159,
+   "auroc_raw": 0.4236111111111111,
+   "wpa_raw": 0.35714285714285715,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "T1",
+   "family": "Entropy / commitment (T1-T5)",
+   "sign": -1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5254629629629629,
+   "auroc_problem_mean": 0.48726851851851855,
+   "auroc_ci": [
+    0.3117208994708995,
+    0.7305067698259188
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.5848415158484151,
+   "auroc_raw": 0.5601851851851852,
+   "wpa_raw": 0.6428571428571429,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "T2",
+   "family": "Entropy / commitment (T1-T5)",
+   "sign": -1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.4074074074074074,
+   "auroc_problem_mean": 0.3159722222222222,
+   "auroc_ci": [
+    0.2072386849476633,
+    0.5961776859504131
+   ],
+   "n_mixed": 7,
+   "wpa": 0.7142857142857143,
+   "wpa_ci": [
+    0.42857142857142855,
+    0.9285714285714286
+   ],
+   "wpa_p": 0.14408559144085592,
+   "auroc_raw": 0.41435185185185186,
+   "wpa_raw": 0.6428571428571429,
+   "wpa_p_holm": 0.7204279572042795
+  },
+  {
+   "dataset": "lab",
+   "reader": "T3",
+   "family": "Entropy / commitment (T1-T5)",
+   "sign": -1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5185185185185185,
+   "auroc_problem_mean": 0.4548611111111111,
+   "auroc_ci": [
+    0.333313679245283,
+    0.7032719404186795
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5714285714285714,
+   "wpa_ci": [
+    0.2857142857142857,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.41135886411358863,
+   "auroc_raw": 0.48842592592592593,
+   "wpa_raw": 0.2857142857142857,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "T4",
+   "family": "Entropy / commitment (T1-T5)",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.4537037037037037,
+   "auroc_problem_mean": 0.4224537037037037,
+   "auroc_ci": [
+    0.281315780141844,
+    0.6298150510204081
+   ],
+   "n_mixed": 7,
+   "wpa": 0.6428571428571429,
+   "wpa_ci": [
+    0.2857142857142857,
+    0.9285714285714286
+   ],
+   "wpa_p": 0.2622737726227377,
+   "auroc_raw": 0.48032407407407407,
+   "wpa_raw": 0.7142857142857143,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "T5",
+   "family": "Entropy / commitment (T1-T5)",
+   "sign": -1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.7534722222222222,
+   "auroc_problem_mean": 0.7476851851851852,
+   "auroc_ci": [
+    0.6514263820470717,
+    0.8653846153846154
+   ],
+   "n_mixed": 7,
+   "wpa": 0.6428571428571429,
+   "wpa_ci": [
+    0.35714285714285715,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.27877212278772123,
+   "auroc_raw": 0.6620370370370371,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "R1",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5254629629629629,
+   "auroc_problem_mean": 0.5081018518518519,
+   "auroc_ci": [
+    0.3286989210284665,
+    0.7121286393345216
+   ],
+   "n_mixed": 7,
+   "wpa": 0.42857142857142855,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.7142857142857143
+   ],
+   "wpa_p": 0.7303269673032696,
+   "auroc_raw": 0.5324074074074074,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "R2",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.6388888888888888,
+   "auroc_problem_mean": 0.6400462962962963,
+   "auroc_ci": [
+    0.42857142857142855,
+    0.8280331730769228
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.5797420257974203,
+   "auroc_raw": 0.5416666666666666,
+   "wpa_raw": 0.6428571428571429,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "R3",
+   "family": "Counterfactual prefill",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5370370370370371,
+   "auroc_problem_mean": 0.48032407407407407,
+   "auroc_ci": [
+    0.34999704491725764,
+    0.7355845410628017
+   ],
+   "n_mixed": 7,
+   "wpa": 0.7857142857142857,
+   "wpa_ci": [
+    0.5,
+    1.0
+   ],
+   "wpa_p": 0.07119288071192881,
+   "auroc_raw": 0.5347222222222222,
+   "wpa_raw": 0.7857142857142857,
+   "wpa_p_holm": 0.21357864213578642
+  },
+  {
+   "dataset": "lab",
+   "reader": "acc4k",
+   "family": "Difficulty reference",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5057870370370371,
+   "auroc_problem_mean": 0.49074074074074076,
+   "auroc_ci": [
+    0.32523139353259034,
+    0.683666604662698
+   ],
+   "n_mixed": 7,
+   "wpa": 0.7142857142857143,
+   "wpa_ci": [
+    0.42857142857142855,
+    0.9285714285714286
+   ],
+   "wpa_p": 0.15248475152484753,
+   "auroc_raw": 0.5138888888888888,
+   "wpa_raw": 0.7142857142857143,
+   "wpa_p_holm": 0.6099390060993901
+  },
+  {
+   "dataset": "lab",
+   "reader": "noise_risk",
+   "family": "Difficulty reference",
+   "sign": -1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.6064814814814815,
+   "auroc_problem_mean": 0.7083333333333334,
+   "auroc_ci": [
+    0.395350790513834,
+    0.8175067640692638
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5714285714285714,
+   "wpa_ci": [
+    0.2857142857142857,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.41545845415458454,
+   "auroc_raw": 0.6481481481481481,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_Q1",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.3541666666666667,
+   "auroc_problem_mean": 0.39699074074074076,
+   "auroc_ci": [
+    0.2167467159277504,
+    0.5012054421768704
+   ],
+   "n_mixed": 7,
+   "wpa": 0.35714285714285715,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.6428571428571429
+   ],
+   "wpa_p": 0.8480151984801519,
+   "auroc_raw": 0.46064814814814814,
+   "wpa_raw": 0.42857142857142855,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_Q2",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5115740740740741,
+   "auroc_problem_mean": 0.5613425925925926,
+   "auroc_ci": [
+    0.30181940700808624,
+    0.7171868686868685
+   ],
+   "n_mixed": 7,
+   "wpa": 0.35714285714285715,
+   "wpa_ci": [
+    0.07142857142857142,
+    0.7142857142857143
+   ],
+   "wpa_p": 0.845015498450155,
+   "auroc_raw": 0.4699074074074074,
+   "wpa_raw": 0.42857142857142855,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "oss_Q3",
+   "family": "Difficulty reference",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.4791666666666667,
+   "auroc_problem_mean": 0.5127314814814815,
+   "auroc_ci": [
+    0.2857142857142857,
+    0.6697560541310541
+   ],
+   "n_mixed": 7,
+   "wpa": 0.21428571428571427,
+   "wpa_ci": [
+    0.0,
+    0.5
+   ],
+   "wpa_p": 0.9712028797120288,
+   "auroc_raw": 0.4965277777777778,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "qwen_Q1",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.5532407407407407,
+   "auroc_problem_mean": 0.5405092592592593,
+   "auroc_ci": [
+    0.34293744671781756,
+    0.7609543918918917
+   ],
+   "n_mixed": 7,
+   "wpa": 0.6428571428571429,
+   "wpa_ci": [
+    0.35714285714285715,
+    0.9285714285714286
+   ],
+   "wpa_p": 0.26577342265773424,
+   "auroc_raw": 0.43287037037037035,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "qwen_Q2",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.46296296296296297,
+   "auroc_problem_mean": 0.4525462962962963,
+   "auroc_ci": [
+    0.26866904337492575,
+    0.6723096942497186
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.5815418458154185,
+   "auroc_raw": 0.46296296296296297,
+   "wpa_raw": 0.5714285714285714,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "qwen_Q3",
+   "family": "Difficulty reference",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.3773148148148148,
+   "auroc_problem_mean": 0.38310185185185186,
+   "auroc_ci": [
+    0.20050781250000002,
+    0.5613397371081895
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.5754424557544245,
+   "auroc_raw": 0.3726851851851852,
+   "wpa_raw": 0.4642857142857143,
+   "wpa_p_holm": 1.0
+  },
+  {
+   "dataset": "lab",
+   "reader": "probe",
+   "family": "Hidden-state probe (target model)",
+   "sign": 1,
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.47453703703703703,
+   "auroc_problem_mean": 0.46875,
+   "auroc_ci": [
+    0.26830188679245287,
+    0.6937519290123456
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.5774422557744225,
+   "auroc_raw": 0.4652777777777778,
+   "wpa_raw": 0.5,
+   "wpa_p_holm": 0.5774422557744225
+  },
+  {
+   "dataset": "train",
+   "reader": "agree",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.5541666666666667,
+   "auroc_problem_mean": 0.54375,
+   "auroc_ci": [
+    0.2874941770186335,
+    0.7629649758454106
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.5770833333333333,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "wait",
+   "family": "E1 trace scalars",
+   "sign": -1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.56875,
+   "auroc_problem_mean": 0.575,
+   "auroc_ci": [
+    0.28239302364302366,
+    0.9520292207792207
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.51875,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "ansminp",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.675,
+   "auroc_problem_mean": 0.7333333333333333,
+   "auroc_ci": [
+    0.48936202686202684,
+    0.9000274725274724
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.6458333333333334,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "tailconf",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7083333333333334,
+   "auroc_problem_mean": 0.7083333333333334,
+   "auroc_ci": [
+    0.5219505494505495,
+    0.8958692528735632
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.6166666666666667,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "finished",
+   "family": "E1 trace scalars",
+   "sign": 1,
+   "n": 9,
+   "n_problems": 9,
+   "auroc": 0.5714285714285714,
+   "auroc_problem_mean": 0.5714285714285714,
+   "auroc_ci": [
+    0.5,
+    0.7142857142857143
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.5208333333333334,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "t5",
+   "family": "E1 trace scalars",
+   "sign": -1,
+   "n": 31,
+   "n_problems": 18,
+   "auroc": 0.3939393939393939,
+   "auroc_problem_mean": 0.3712121212121212,
+   "auroc_ci": [
+    0.1799956140350877,
+    0.6098701298701298
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.35833333333333334,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "RA",
+   "family": "Shipped reader (small-v3-1)",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.6791666666666667,
+   "auroc_problem_mean": 0.5958333333333333,
+   "auroc_ci": [
+    0.4140351496329757,
+    0.9935608678955452
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.6583333333333333,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "qwen_J10",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7458333333333333,
+   "auroc_problem_mean": 0.7375,
+   "auroc_ci": [
+    0.5437459935897435,
+    0.9285714285714286
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7333333333333333,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "qwen_Jx",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7041666666666667,
+   "auroc_problem_mean": 0.75,
+   "auroc_ci": [
+    0.49977272727272726,
+    0.9000465838509317
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.6958333333333333,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "qwen_Jp",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.775,
+   "auroc_problem_mean": 0.8416666666666667,
+   "auroc_ci": [
+    0.5925555555555555,
+    0.962738670347366
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7875,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "qwen_V",
+   "family": "LLM judge, Qwen3.5-4B",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7791666666666667,
+   "auroc_problem_mean": 0.8708333333333333,
+   "auroc_ci": [
+    0.5904603794642858,
+    0.9408204614797863
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7458333333333333,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_J10",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7458333333333333,
+   "auroc_problem_mean": 0.6958333333333333,
+   "auroc_ci": [
+    0.5499754901960785,
+    0.9529411764705882
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7458333333333333,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_Jx",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7166666666666667,
+   "auroc_problem_mean": 0.6958333333333333,
+   "auroc_ci": [
+    0.514263820470717,
+    0.9398148148148148
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.6791666666666667,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_Jp",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.8041666666666667,
+   "auroc_problem_mean": 0.8416666666666667,
+   "auroc_ci": [
+    0.6586348684210527,
+    0.9689488919561383
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.775,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_V",
+   "family": "Shipped reader (small-j1)",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7958333333333333,
+   "auroc_problem_mean": 0.8333333333333334,
+   "auroc_ci": [
+    0.6421041518867606,
+    0.9629918981481481
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7625,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_S1",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7708333333333334,
+   "auroc_problem_mean": 0.8083333333333333,
+   "auroc_ci": [
+    0.5734260891463108,
+    0.9642857142857143
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7125,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_S2",
+   "family": "LLM judge, gpt-oss-120b",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7833333333333333,
+   "auroc_problem_mean": 0.8291666666666667,
+   "auroc_ci": [
+    0.6499957912457913,
+    0.9261600378787878
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.8625,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_Q1",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7541666666666667,
+   "auroc_problem_mean": 0.6875,
+   "auroc_ci": [
+    0.5713419913419913,
+    0.9375385802469135
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7833333333333333,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_Q2",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.825,
+   "auroc_problem_mean": 0.9083333333333333,
+   "auroc_ci": [
+    0.6817767758557232,
+    0.949097222222222
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.8041666666666667,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "oss_Q3",
+   "family": "Difficulty reference",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7291666666666666,
+   "auroc_problem_mean": 0.7833333333333333,
+   "auroc_ci": [
+    0.5122756165776761,
+    0.9649724802201579
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7083333333333334,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "qwen_Q1",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.9,
+   "auroc_problem_mean": 0.9583333333333334,
+   "auroc_ci": [
+    0.788563025210084,
+    1.0
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.8125,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "qwen_Q2",
+   "family": "LLM judge v2 (direct questions)",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.7833333333333333,
+   "auroc_problem_mean": 0.8166666666666667,
+   "auroc_ci": [
+    0.6,
+    1.0
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7541666666666667,
+   "wpa_raw": null
+  },
+  {
+   "dataset": "train",
+   "reader": "qwen_Q3",
+   "family": "Difficulty reference",
+   "sign": 1,
+   "n": 34,
+   "n_problems": 19,
+   "auroc": 0.8,
+   "auroc_problem_mean": 0.7916666666666666,
+   "auroc_ci": [
+    0.546936274509804,
+    1.0
+   ],
+   "n_mixed": 0,
+   "auroc_raw": 0.7833333333333333,
+   "wpa_raw": null
+  }
+ ]
+}

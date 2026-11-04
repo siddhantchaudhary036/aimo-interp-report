@@ -1,0 +1,198 @@
+{
+ "run": "RUN-S-079",
+ "positive_control_per_sample": {
+  "lab_qwen_Q1": {
+   "auroc": 0.864,
+   "ci": [
+    0.789,
+    0.917
+   ],
+   "n": 312,
+   "base_rate": 0.353
+  },
+  "lab_qwen_Q2_vs_correct": {
+   "auroc": 0.775,
+   "ci": [
+    0.693,
+    0.838
+   ],
+   "n": 312,
+   "base_rate": 0.353
+  },
+  "lab_oss_Q1": {
+   "auroc": 0.84,
+   "ci": [
+    0.757,
+    0.895
+   ],
+   "n": 312,
+   "base_rate": 0.353
+  },
+  "lab_oss_Q2_vs_correct": {
+   "auroc": 0.816,
+   "ci": [
+    0.734,
+    0.87
+   ],
+   "n": 312,
+   "base_rate": 0.353
+  },
+  "dev_qwen_Q1": {
+   "auroc": 0.822,
+   "ci": [
+    0.735,
+    0.884
+   ],
+   "n": 720,
+   "base_rate": 0.093
+  },
+  "dev_qwen_Q2_vs_correct": {
+   "auroc": 0.702,
+   "ci": [
+    0.577,
+    0.785
+   ],
+   "n": 720,
+   "base_rate": 0.093
+  },
+  "dev_oss_Q1": {
+   "auroc": 0.778,
+   "ci": [
+    0.686,
+    0.85
+   ],
+   "n": 720,
+   "base_rate": 0.093
+  },
+  "dev_oss_Q2_vs_correct": {
+   "auroc": 0.761,
+   "ci": [
+    0.662,
+    0.849
+   ],
+   "n": 720,
+   "base_rate": 0.093
+  }
+ },
+ "frozen_rules_lab": {
+  "small_j1_V": {
+   "acc": 0.439,
+   "bal_acc": 0.531,
+   "pred_robust": 22,
+   "n": 57
+  },
+  "small_v3_1_RA": {
+   "acc": 0.632,
+   "bal_acc": 0.51,
+   "pred_robust": 39,
+   "n": 57
+  },
+  "always_true": {
+   "acc": 0.842,
+   "bal_acc": 0.5,
+   "pred_robust": 57,
+   "n": 57
+  },
+  "label_robust_rate": 0.842
+ },
+ "H3_lab": {
+  "oss_V": {
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.493,
+   "auroc_problem_mean": 0.476,
+   "auroc_ci": [
+    0.30059004706533776,
+    0.6933529411764705
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.58,
+   "wpa_p_holm_family": 1.0
+  },
+  "oss_Q2": {
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.512,
+   "auroc_problem_mean": 0.561,
+   "auroc_ci": [
+    0.28700396825396823,
+    0.7240800865800863
+   ],
+   "n_mixed": 7,
+   "wpa": 0.357,
+   "wpa_ci": [
+    0.07142857142857142,
+    0.7142857142857143
+   ],
+   "wpa_p": 0.845,
+   "wpa_p_holm_family": 1.0
+  },
+  "qwen_Q2": {
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.463,
+   "auroc_problem_mean": 0.453,
+   "auroc_ci": [
+    0.25892435983827494,
+    0.6687445887445884
+   ],
+   "n_mixed": 7,
+   "wpa": 0.5,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.8571428571428571
+   ],
+   "wpa_p": 0.583,
+   "wpa_p_holm_family": 1.0
+  },
+  "oss_Q1": {
+   "n": 57,
+   "n_problems": 25,
+   "auroc": 0.354,
+   "auroc_problem_mean": 0.397,
+   "auroc_ci": [
+    0.22073359646889057,
+    0.5030326704545455
+   ],
+   "n_mixed": 7,
+   "wpa": 0.357,
+   "wpa_ci": [
+    0.14285714285714285,
+    0.6428571428571429
+   ],
+   "wpa_p": 0.844,
+   "wpa_p_holm_family": 1.0
+  }
+ },
+ "eta2_problem": {
+  "lab_qwen_Q1": 0.44,
+  "lab_qwen_Q2": 0.497,
+  "lab_qwen_Q3": 1.0,
+  "lab_oss_Q1": 0.415,
+  "lab_oss_Q2": 0.484,
+  "lab_oss_Q3": 0.934,
+  "lab_qwen_J10": 0.703,
+  "lab_qwen_Jx": 0.654,
+  "lab_qwen_Jp": 0.753,
+  "lab_qwen_S1": 0.777,
+  "lab_qwen_S2": 0.487,
+  "lab_qwen_V": 0.692,
+  "lab_oss_J10": 0.701,
+  "lab_oss_Jx": 0.684,
+  "lab_oss_Jp": 0.723,
+  "lab_oss_S1": 0.822,
+  "lab_oss_S2": 0.35,
+  "lab_oss_V": 0.806,
+  "dev_qwen_Q1": 0.469,
+  "dev_qwen_Q2": 0.569,
+  "dev_qwen_Q3": 1.0,
+  "dev_oss_Q1": 0.559,
+  "dev_oss_Q2": 0.602,
+  "dev_oss_Q3": 1.0
+ }
+}

@@ -1,0 +1,360 @@
+{
+ "run_id": "RUN-S-072",
+ "recipe": "REC-S-064",
+ "created": "2026-10-13T21:12:23",
+ "judge": "openai/gpt-oss-120b, P(yes) from next-token logprobs",
+ "n_answers": 6076,
+ "dropped_degenerate": [
+  "S2",
+  "S4",
+  "S5",
+  "S6"
+ ],
+ "label_positive_rate": 0.5252,
+ "dev": {
+  "n_labelled": 105,
+  "wpa": {
+   "J10": {
+    "wpa": 0.6,
+    "p": 0.2063,
+    "n_problems": 20
+   },
+   "Jx": {
+    "wpa": 0.55,
+    "p": 0.3592,
+    "n_problems": 20
+   },
+   "Jp": {
+    "wpa": 0.675,
+    "p": 0.0621,
+    "n_problems": 20
+   },
+   "RA": {
+    "wpa": 0.5,
+    "p": 0.5435,
+    "n_problems": 20
+   },
+   "agree": {
+    "wpa": 0.6625,
+    "p": 0.0414,
+    "n_problems": 20
+   },
+   "finished": {
+    "wpa": 0.5375,
+    "p": 0.3362,
+    "n_problems": 20
+   },
+   "C1": {
+    "wpa": 0.5,
+    "p": 0.5474,
+    "n_problems": 20
+   },
+   "C2": {
+    "wpa": 0.55,
+    "p": 0.3592,
+    "n_problems": 20
+   },
+   "C3": {
+    "wpa": 0.575,
+    "p": 0.2781,
+    "n_problems": 20
+   },
+   "C4": {
+    "wpa": 0.575,
+    "p": 0.2781,
+    "n_problems": 20
+   },
+   "S1": {
+    "wpa": 0.7,
+    "p": 0.0404,
+    "n_problems": 20
+   },
+   "S2": {
+    "wpa": 0.8,
+    "p": 0.0036,
+    "n_problems": 20
+   },
+   "S3": {
+    "wpa": 0.575,
+    "p": 0.283,
+    "n_problems": 20
+   },
+   "S4": {
+    "wpa": 0.35,
+    "p": 0.9335,
+    "n_problems": 20
+   },
+   "S5": {
+    "wpa": 0.25,
+    "p": 0.9941,
+    "n_problems": 20
+   },
+   "S6": {
+    "wpa": 0.475,
+    "p": 0.6417,
+    "n_problems": 20
+   }
+  },
+  "holm_p": {
+   "Jp": 0.1863,
+   "J10": 0.4126,
+   "Jx": 0.4126
+  },
+  "auroc": {
+   "J10": 0.5969,
+   "Jx": 0.578,
+   "Jp": 0.6137,
+   "RA": 0.5208,
+   "agree": 0.6523,
+   "finished": 0.5527,
+   "C1": 0.5911,
+   "C2": 0.5113,
+   "C3": 0.6039,
+   "C4": 0.5711,
+   "S1": 0.6144,
+   "S2": 0.6082,
+   "S3": 0.606,
+   "S4": 0.3816,
+   "S5": 0.3593,
+   "S6": 0.4898
+  }
+ },
+ "train": {
+  "n_labelled": 34,
+  "auroc": {
+   "J10": 0.7458,
+   "Jx": 0.6792,
+   "Jp": 0.775,
+   "RA": 0.6708,
+   "agree": 0.5771,
+   "finished": 0.5208,
+   "C1": 0.6,
+   "C2": 0.6875,
+   "C3": 0.6875,
+   "C4": 0.7583,
+   "S1": 0.7125,
+   "S2": 0.8625,
+   "S3": 0.6917,
+   "S4": 0.5667,
+   "S5": 0.3625,
+   "S6": 0.5583
+  },
+  "note": "between-problem only (0 within-problem pairs); RA is in-sample (refit on train)"
+ },
+ "band": {
+  "J10": {
+   "dev": {
+    "n": 105,
+    "decided_share": 0.667,
+    "decided_acc": 0.614,
+    "decided_true": 6,
+    "decided_false": 64,
+    "rule_acc_band_then_RA": 0.581,
+    "RA_acc": 0.59,
+    "always_true_acc": 0.467
+   },
+   "train": {
+    "n": 34,
+    "decided_share": 0.529,
+    "decided_acc": 0.5,
+    "decided_true": 2,
+    "decided_false": 16,
+    "rule_acc_band_then_RA": 0.588,
+    "RA_acc": 0.647,
+    "always_true_acc": 0.706
+   }
+  },
+  "Jx": {
+   "dev": {
+    "n": 105,
+    "decided_share": 0.714,
+    "decided_acc": 0.613,
+    "decided_true": 13,
+    "decided_false": 62,
+    "rule_acc_band_then_RA": 0.59,
+    "RA_acc": 0.59,
+    "always_true_acc": 0.467
+   },
+   "train": {
+    "n": 34,
+    "decided_share": 0.706,
+    "decided_acc": 0.625,
+    "decided_true": 10,
+    "decided_false": 14,
+    "rule_acc_band_then_RA": 0.618,
+    "RA_acc": 0.647,
+    "always_true_acc": 0.706
+   }
+  },
+  "Jp": {
+   "dev": {
+    "n": 105,
+    "decided_share": 0.838,
+    "decided_acc": 0.591,
+    "decided_true": 2,
+    "decided_false": 86,
+    "rule_acc_band_then_RA": 0.61,
+    "RA_acc": 0.59,
+    "always_true_acc": 0.467
+   },
+   "train": {
+    "n": 34,
+    "decided_share": 0.794,
+    "decided_acc": 0.37,
+    "decided_true": 0,
+    "decided_false": 27,
+    "rule_acc_band_then_RA": 0.5,
+    "RA_acc": 0.647,
+    "always_true_acc": 0.706
+   }
+  }
+ },
+ "offset_gate": {
+  "J10": {
+   "pooled_mean": 0.2454,
+   "within_sd": 0.2113,
+   "model_offset_in_sd": {
+    "Qwen/Qwen3.5-4B": 0.348,
+    "Skywork/Skywork-OR1-Math-7B": -0.147,
+    "allenai/Olmo-3-7B-Think": 0.777,
+    "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": -0.347
+   },
+   "passed": false
+  },
+  "Jx": {
+   "pooled_mean": 0.3016,
+   "within_sd": 0.2621,
+   "model_offset_in_sd": {
+    "Qwen/Qwen3.5-4B": 0.351,
+    "Skywork/Skywork-OR1-Math-7B": -0.145,
+    "allenai/Olmo-3-7B-Think": 0.84,
+    "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": -0.361
+   },
+   "passed": false
+  },
+  "Jp": {
+   "pooled_mean": 0.133,
+   "within_sd": 0.1575,
+   "model_offset_in_sd": {
+    "Qwen/Qwen3.5-4B": 0.232,
+    "Skywork/Skywork-OR1-Math-7B": -0.107,
+    "allenai/Olmo-3-7B-Think": 0.333,
+    "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": -0.196
+   },
+   "passed": false
+  }
+ },
+ "score_by_model": {
+  "J10": {
+   "Qwen/Qwen3.5-4B": {
+    "mean": 0.319,
+    "std": 0.226,
+    "min": 0.004,
+    "max": 0.898
+   },
+   "Skywork/Skywork-OR1-Math-7B": {
+    "mean": 0.214,
+    "std": 0.22,
+    "min": 0.005,
+    "max": 0.899
+   },
+   "allenai/Olmo-3-7B-Think": {
+    "mean": 0.41,
+    "std": 0.244,
+    "min": 0.024,
+    "max": 0.672
+   },
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "mean": 0.172,
+    "std": 0.166,
+    "min": 0.005,
+    "max": 0.774
+   }
+  },
+  "Jx": {
+   "Qwen/Qwen3.5-4B": {
+    "mean": 0.394,
+    "std": 0.276,
+    "min": 0.001,
+    "max": 0.985
+   },
+   "Skywork/Skywork-OR1-Math-7B": {
+    "mean": 0.264,
+    "std": 0.272,
+    "min": 0.004,
+    "max": 0.994
+   },
+   "allenai/Olmo-3-7B-Think": {
+    "mean": 0.522,
+    "std": 0.303,
+    "min": 0.034,
+    "max": 0.894
+   },
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "mean": 0.207,
+    "std": 0.212,
+    "min": 0.004,
+    "max": 0.923
+   }
+  },
+  "Jp": {
+   "Qwen/Qwen3.5-4B": {
+    "mean": 0.169,
+    "std": 0.173,
+    "min": 0.001,
+    "max": 0.726
+   },
+   "Skywork/Skywork-OR1-Math-7B": {
+    "mean": 0.116,
+    "std": 0.167,
+    "min": 0.0,
+    "max": 0.731
+   },
+   "allenai/Olmo-3-7B-Think": {
+    "mean": 0.185,
+    "std": 0.171,
+    "min": 0.004,
+    "max": 0.53
+   },
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "mean": 0.102,
+    "std": 0.126,
+    "min": 0.001,
+    "max": 0.51
+   }
+  }
+ },
+ "decision": {
+  "per_arm": {
+   "J10": {
+    "criteria": {
+     "a_wpa_ge_0.60_holm_lt_0.10": false,
+     "b_ge_RA_and_agree": false,
+     "c_offset_gate": false,
+     "d_train_auroc_gt_0.5": true
+    },
+    "passed": false
+   },
+   "Jx": {
+    "criteria": {
+     "a_wpa_ge_0.60_holm_lt_0.10": false,
+     "b_ge_RA_and_agree": false,
+     "c_offset_gate": false,
+     "d_train_auroc_gt_0.5": true
+    },
+    "passed": false
+   },
+   "Jp": {
+    "criteria": {
+     "a_wpa_ge_0.60_holm_lt_0.10": false,
+     "b_ge_RA_and_agree": true,
+     "c_offset_gate": false,
+     "d_train_auroc_gt_0.5": true
+    },
+    "passed": false
+   }
+  },
+  "lead_arm": null,
+  "verdict": "FAIL"
+ }
+}

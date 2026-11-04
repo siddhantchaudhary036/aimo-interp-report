@@ -1,0 +1,411 @@
+{
+ "run_id": "RUN-S-079",
+ "judge": "openai/gpt-oss-120b",
+ "version": "judge-v2",
+ "n_items": 295,
+ "n_requests": 4839,
+ "prompt_tokens": 22546609,
+ "max_model_len": 17152,
+ "tokenize_s": 34.6,
+ "tokenizer_class": "TokenizersBackend",
+ "tokenizer_replaced": false,
+ "tokenizer_checked": true,
+ "engine": "vllm",
+ "engine_init_s": 225.7,
+ "engine_kwargs": {
+  "dtype": "bfloat16",
+  "max_model_len": 17152,
+  "gpu_memory_utilization": 0.9,
+  "enable_prefix_caching": true,
+  "seed": 1234,
+  "generation_config": "vllm",
+  "skip_tokenizer_init": true
+ },
+ "engine_errors": [],
+ "canary": [
+  {
+   "p_yes": 0.3208212937515658,
+   "mass": 1.0
+  },
+  {
+   "p_yes": 0.851952794296972,
+   "mass": 1.0
+  }
+ ],
+ "chunks": [
+  {
+   "items": 0,
+   "requests": 146,
+   "s": 13.4
+  },
+  {
+   "items": 4,
+   "requests": 148,
+   "s": 14.7
+  },
+  {
+   "items": 8,
+   "requests": 148,
+   "s": 10.5
+  },
+  {
+   "items": 12,
+   "requests": 148,
+   "s": 12.0
+  },
+  {
+   "items": 16,
+   "requests": 148,
+   "s": 10.9
+  },
+  {
+   "items": 20,
+   "requests": 148,
+   "s": 13.4
+  },
+  {
+   "items": 24,
+   "requests": 148,
+   "s": 12.4
+  },
+  {
+   "items": 28,
+   "requests": 148,
+   "s": 11.3
+  },
+  {
+   "items": 32,
+   "requests": 148,
+   "s": 9.6
+  },
+  {
+   "items": 36,
+   "requests": 148,
+   "s": 12.6
+  },
+  {
+   "items": 40,
+   "requests": 148,
+   "s": 13.7
+  },
+  {
+   "items": 44,
+   "requests": 148,
+   "s": 11.1
+  },
+  {
+   "items": 48,
+   "requests": 148,
+   "s": 11.6
+  },
+  {
+   "items": 52,
+   "requests": 148,
+   "s": 11.3
+  },
+  {
+   "items": 56,
+   "requests": 148,
+   "s": 10.0
+  },
+  {
+   "items": 60,
+   "requests": 148,
+   "s": 12.3
+  },
+  {
+   "items": 64,
+   "requests": 148,
+   "s": 11.8
+  },
+  {
+   "items": 68,
+   "requests": 148,
+   "s": 10.4
+  },
+  {
+   "items": 72,
+   "requests": 148,
+   "s": 11.1
+  },
+  {
+   "items": 76,
+   "requests": 92,
+   "s": 7.4
+  },
+  {
+   "items": 80,
+   "requests": 36,
+   "s": 6.6
+  },
+  {
+   "items": 84,
+   "requests": 36,
+   "s": 7.4
+  },
+  {
+   "items": 88,
+   "requests": 36,
+   "s": 4.6
+  },
+  {
+   "items": 92,
+   "requests": 36,
+   "s": 4.8
+  },
+  {
+   "items": 96,
+   "requests": 36,
+   "s": 6.6
+  },
+  {
+   "items": 100,
+   "requests": 36,
+   "s": 5.0
+  },
+  {
+   "items": 104,
+   "requests": 36,
+   "s": 4.4
+  },
+  {
+   "items": 108,
+   "requests": 36,
+   "s": 5.6
+  },
+  {
+   "items": 112,
+   "requests": 36,
+   "s": 5.6
+  },
+  {
+   "items": 116,
+   "requests": 36,
+   "s": 5.7
+  },
+  {
+   "items": 120,
+   "requests": 36,
+   "s": 6.6
+  },
+  {
+   "items": 124,
+   "requests": 36,
+   "s": 4.5
+  },
+  {
+   "items": 128,
+   "requests": 36,
+   "s": 4.9
+  },
+  {
+   "items": 132,
+   "requests": 36,
+   "s": 6.2
+  },
+  {
+   "items": 136,
+   "requests": 36,
+   "s": 4.9
+  },
+  {
+   "items": 140,
+   "requests": 36,
+   "s": 4.7
+  },
+  {
+   "items": 144,
+   "requests": 36,
+   "s": 5.4
+  },
+  {
+   "items": 148,
+   "requests": 36,
+   "s": 6.2
+  },
+  {
+   "items": 152,
+   "requests": 36,
+   "s": 6.7
+  },
+  {
+   "items": 156,
+   "requests": 36,
+   "s": 3.0
+  },
+  {
+   "items": 160,
+   "requests": 36,
+   "s": 5.8
+  },
+  {
+   "items": 164,
+   "requests": 36,
+   "s": 4.9
+  },
+  {
+   "items": 168,
+   "requests": 36,
+   "s": 7.0
+  },
+  {
+   "items": 172,
+   "requests": 36,
+   "s": 6.0
+  },
+  {
+   "items": 176,
+   "requests": 36,
+   "s": 4.6
+  },
+  {
+   "items": 180,
+   "requests": 36,
+   "s": 4.5
+  },
+  {
+   "items": 184,
+   "requests": 36,
+   "s": 3.8
+  },
+  {
+   "items": 188,
+   "requests": 36,
+   "s": 4.5
+  },
+  {
+   "items": 192,
+   "requests": 36,
+   "s": 5.6
+  },
+  {
+   "items": 196,
+   "requests": 36,
+   "s": 3.8
+  },
+  {
+   "items": 200,
+   "requests": 36,
+   "s": 5.1
+  },
+  {
+   "items": 204,
+   "requests": 36,
+   "s": 5.7
+  },
+  {
+   "items": 208,
+   "requests": 36,
+   "s": 3.7
+  },
+  {
+   "items": 212,
+   "requests": 36,
+   "s": 6.0
+  },
+  {
+   "items": 216,
+   "requests": 36,
+   "s": 4.5
+  },
+  {
+   "items": 220,
+   "requests": 36,
+   "s": 4.9
+  },
+  {
+   "items": 224,
+   "requests": 36,
+   "s": 4.6
+  },
+  {
+   "items": 228,
+   "requests": 36,
+   "s": 3.8
+  },
+  {
+   "items": 232,
+   "requests": 36,
+   "s": 5.0
+  },
+  {
+   "items": 236,
+   "requests": 36,
+   "s": 3.9
+  },
+  {
+   "items": 240,
+   "requests": 36,
+   "s": 4.5
+  },
+  {
+   "items": 244,
+   "requests": 36,
+   "s": 4.5
+  },
+  {
+   "items": 248,
+   "requests": 36,
+   "s": 4.7
+  },
+  {
+   "items": 252,
+   "requests": 36,
+   "s": 6.0
+  },
+  {
+   "items": 256,
+   "requests": 36,
+   "s": 4.8
+  },
+  {
+   "items": 260,
+   "requests": 36,
+   "s": 3.7
+  },
+  {
+   "items": 264,
+   "requests": 36,
+   "s": 3.8
+  },
+  {
+   "items": 268,
+   "requests": 36,
+   "s": 5.7
+  },
+  {
+   "items": 272,
+   "requests": 36,
+   "s": 5.0
+  },
+  {
+   "items": 276,
+   "requests": 36,
+   "s": 3.9
+  },
+  {
+   "items": 280,
+   "requests": 36,
+   "s": 3.9
+  },
+  {
+   "items": 284,
+   "requests": 36,
+   "s": 5.1
+  },
+  {
+   "items": 288,
+   "requests": 36,
+   "s": 4.5
+  },
+  {
+   "items": 292,
+   "requests": 27,
+   "s": 3.1
+  }
+ ],
+ "gen_s": 606.0,
+ "total_s": 874.5,
+ "n_answers": 4839,
+ "mass_lt_0_5": 0
+}

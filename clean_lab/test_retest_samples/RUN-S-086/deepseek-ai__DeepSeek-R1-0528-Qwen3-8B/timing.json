@@ -1,0 +1,13 @@
+{
+ "model_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+ "download_s": 0.2,
+ "engine_init_s": 138.0,
+ "gen_s": 1288.5,
+ "n_samples": 252,
+ "new_tokens": 2061858,
+ "tok_s": 1600.2,
+ "wall_s": 1588.8,
+ "tokenizer_class": "TokenizersBackend",
+ "tokenizer_replaced": true,
+ "tokenizer_checked": true
+}

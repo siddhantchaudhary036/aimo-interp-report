@@ -1,0 +1,84 @@
+{
+ "qwen": {
+  "run_id": "RUN-S-079",
+  "judge": "Qwen/Qwen3.5-4B",
+  "version": "judge-v2",
+  "n_items": 295,
+  "n_requests": 4839,
+  "prompt_tokens": 23935139,
+  "max_model_len": 17408,
+  "tokenize_s": 31.4,
+  "tokenizer_class": "Qwen2Tokenizer",
+  "tokenizer_replaced": false,
+  "tokenizer_checked": true,
+  "engine": "vllm",
+  "engine_init_s": 262.6,
+  "engine_kwargs": {
+   "dtype": "bfloat16",
+   "max_model_len": 17408,
+   "gpu_memory_utilization": 0.9,
+   "enable_prefix_caching": true,
+   "seed": 1234,
+   "generation_config": "vllm",
+   "limit_mm_per_prompt": {
+    "image": 0,
+    "video": 0
+   },
+   "skip_tokenizer_init": true
+  },
+  "engine_errors": [],
+  "canary": [
+   {
+    "p_yes": 0.992427443893164,
+    "mass": 0.9457
+   },
+   {
+    "p_yes": 0.8169437287283134,
+    "mass": 0.9994
+   }
+  ],
+  "gen_s": 365.9,
+  "total_s": 663.0,
+  "n_answers": 4839,
+  "mass_lt_0_5": 0
+ },
+ "gpt_oss": {
+  "run_id": "RUN-S-079",
+  "judge": "openai/gpt-oss-120b",
+  "version": "judge-v2",
+  "n_items": 295,
+  "n_requests": 4839,
+  "prompt_tokens": 22546609,
+  "max_model_len": 17152,
+  "tokenize_s": 34.6,
+  "tokenizer_class": "TokenizersBackend",
+  "tokenizer_replaced": false,
+  "tokenizer_checked": true,
+  "engine": "vllm",
+  "engine_init_s": 225.7,
+  "engine_kwargs": {
+   "dtype": "bfloat16",
+   "max_model_len": 17152,
+   "gpu_memory_utilization": 0.9,
+   "enable_prefix_caching": true,
+   "seed": 1234,
+   "generation_config": "vllm",
+   "skip_tokenizer_init": true
+  },
+  "engine_errors": [],
+  "canary": [
+   {
+    "p_yes": 0.3208212937515658,
+    "mass": 1.0
+   },
+   {
+    "p_yes": 0.851952794296972,
+    "mass": 1.0
+   }
+  ],
+  "gen_s": 606.0,
+  "total_s": 874.5,
+  "n_answers": 4839,
+  "mass_lt_0_5": 0
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "sub3-1 decision v1",
+  "created": "2026-10-12T14:59:32",
+  "agent": "Siddhant's agent",
+  "recipe": "REC-S-057",
+  "arm": "RA",
+  "tau": 0.388566004546,
+  "sign": 1,
+  "mode": "trace",
+  "label": "HEDGE: RA (small-v2 rule) + global budget; between-problem train evidence only; chosen after small-v3's val result (RUN-S-055), not new evidence",
+  "rule": "prereg-sub3 \u00a75.4 fallback form (RA + global budget), chosen after RUN-S-055 dropped B1",
+  "constants": "SIDDHANT_WORK/experiments/PREREG-SUB2/constants.json",
+  "constants_sha256": "1e7bf9d56df28ce911a077af6e8eaac07df98e43ff26a0df7a08b4171a3847d6",
+  "prereg_sub2_sha256": "695fd56fc8c5cd0a5e903709e86b52998a1b445d3ec0cac45d6bea86f1f9bc90",
+  "evidence": {
+    "train": "RUN-S-036 (LOFO pb-acc 0.798, between-problem only)",
+    "val_small_v2": "RUN-S-050 9/14",
+    "val_small_v3": "RUN-S-055 7/14 (B1 flips)"
+  }
+}

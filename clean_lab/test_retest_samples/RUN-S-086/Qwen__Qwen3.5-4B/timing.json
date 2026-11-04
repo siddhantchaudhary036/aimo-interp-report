@@ -1,0 +1,13 @@
+{
+ "model_id": "Qwen/Qwen3.5-4B",
+ "download_s": 0.2,
+ "engine_init_s": 171.9,
+ "gen_s": 0.0,
+ "n_samples": 0,
+ "new_tokens": 0,
+ "tok_s": null,
+ "wall_s": 174.7,
+ "tokenizer_class": "Qwen2Tokenizer",
+ "tokenizer_replaced": false,
+ "tokenizer_checked": true
+}

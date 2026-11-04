@@ -1,0 +1,114 @@
+{
+  "schema": "prereg-sub2 \u00a73.4",
+  "trace": {
+    "Qwen/Qwen3.5-4B": {
+      "wait": {
+        "mean": 2.0577566964285716,
+        "std": 0.5362906080734439,
+        "n": 14,
+        "std_rule": "own"
+      },
+      "ansminp": {
+        "mean": 0.4599468826344172,
+        "std": 0.42993088057110196,
+        "n": 14,
+        "std_rule": "own"
+      },
+      "tailconf": {
+        "mean": -0.2858718284281037,
+        "std": 0.09326241394541993,
+        "n": 14,
+        "std_rule": "own"
+      }
+    },
+    "Skywork/Skywork-OR1-Math-7B": {
+      "wait": {
+        "mean": 10.721842447916666,
+        "std": 1.1542064967248244,
+        "n": 3,
+        "std_rule": "pooled_within_model"
+      },
+      "ansminp": {
+        "mean": 0.7595940129819351,
+        "std": 0.3707360445394154,
+        "n": 3,
+        "std_rule": "pooled_within_model"
+      },
+      "tailconf": {
+        "mean": -0.1582886588294059,
+        "std": 0.0905788267950531,
+        "n": 3,
+        "std_rule": "pooled_within_model"
+      }
+    },
+    "allenai/Olmo-3-7B-Think": {
+      "wait": {
+        "mean": 5.707757781726982,
+        "std": 1.5256179582811558,
+        "n": 10,
+        "std_rule": "own"
+      },
+      "ansminp": {
+        "mean": 0.7527069047514312,
+        "std": 0.3308325748625474,
+        "n": 10,
+        "std_rule": "own"
+      },
+      "tailconf": {
+        "mean": -0.35294868221196035,
+        "std": 0.0934005192909108,
+        "n": 10,
+        "std_rule": "own"
+      }
+    },
+    "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+      "wait": {
+        "mean": 0.140380859375,
+        "std": 0.11913587216762167,
+        "n": 10,
+        "std_rule": "own"
+      },
+      "ansminp": {
+        "mean": 0.3123371241106169,
+        "std": 0.3262600565000409,
+        "n": 10,
+        "std_rule": "own"
+      },
+      "tailconf": {
+        "mean": -0.34039845036071104,
+        "std": 0.09566907291093299,
+        "n": 10,
+        "std_rule": "own"
+      }
+    }
+  },
+  "b1_min20": {
+    "Qwen/Qwen3.5-4B": {
+      "mean": -5.318562146568431,
+      "std": 1.1813379837783078,
+      "n": 100,
+      "source": "RUN-S-011 prefill_v1 ref100 (kind=ref)"
+    },
+    "Skywork/Skywork-OR1-Math-7B": {
+      "mean": -7.3561730513797245,
+      "std": 1.6641984178044482,
+      "n": 100,
+      "source": "RUN-S-011 prefill_v1 ref100 (kind=ref)"
+    },
+    "allenai/Olmo-3-7B-Think": {
+      "mean": -4.843818509666446,
+      "std": 1.1576535670447428,
+      "n": 100,
+      "source": "RUN-S-011 prefill_v1 ref100 (kind=ref)"
+    },
+    "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+      "mean": -4.95789828821087,
+      "std": 1.0621007374406732,
+      "n": 100,
+      "source": "RUN-S-011 prefill_v1 ref100 (kind=ref)"
+    }
+  },
+  "source": "SIDDHANT_WORK/features/train_e1.csv (37 small train rows at E1, label-free)",
+  "k_eval": 4,
+  "cap_eval": 4096
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "small-v4 constants v1",
+  "created": "2026-10-13T10:23:14",
+  "arm": "RA",
+  "tau": 0.49278798937,
+  "k_eval": 4,
+  "cap_eval": 4096,
+  "normalizers": {
+    "trace": {
+      "Qwen/Qwen3.5-4B": {
+        "wait": {
+          "mean": 2.099609375,
+          "std": 0.7030709563784522,
+          "n": 40,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.5859297198173642,
+          "std": 0.39789776303236585,
+          "n": 40,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.29272468521658623,
+          "std": 0.09798246312445898,
+          "n": 40,
+          "std_rule": "own"
+        }
+      },
+      "Skywork/Skywork-OR1-Math-7B": {
+        "wait": {
+          "mean": 11.50247804931812,
+          "std": 3.953566936296032,
+          "n": 29,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.7826990216809722,
+          "std": 0.2685585299705906,
+          "n": 29,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.15190056355547554,
+          "std": 0.05410149053417375,
+          "n": 29,
+          "std_rule": "own"
+        }
+      },
+      "allenai/Olmo-3-7B-Think": {
+        "wait": {
+          "mean": 5.707757781726982,
+          "std": 1.5256179582811558,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.7527069047514312,
+          "std": 0.3308325748625474,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.35294868221196035,
+          "std": 0.09340051929091081,
+          "n": 10,
+          "std_rule": "own"
+        }
+      },
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+        "wait": {
+          "mean": 0.1864963107638889,
+          "std": 0.19136489609812365,
+          "n": 36,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.33098554122944923,
+          "std": 0.33610343884391564,
+          "n": 36,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.3626358936626828,
+          "std": 0.11886914746043681,
+          "n": 36,
+          "std_rule": "own"
+        }
+      }
+    }
+  },
+  "fit_rows": {
+    "train-main-v2": 37,
+    "clean-lab": 78
+  },
+  "prereg": "preregistration-v4.md amendment A1"
+}

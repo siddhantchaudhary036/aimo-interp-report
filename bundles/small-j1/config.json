@@ -1,0 +1,148 @@
+{
+  "name": "small-j1",
+  "track": "small",
+  "mode": "judge",
+  "arm": "V",
+  "questions": [
+    "S1",
+    "S2"
+  ],
+  "tau": 0.119826407399,
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_date": "2026-10-13",
+  "label": "EXPERIMENT (Siddhant's call): gpt-oss-120b verification judge, V = mean(S1, S2); questions chosen on the leaked dev split (comparison only), tau fit on train-main-v2 (RUN-S-073); not gate-passed",
+  "decision": "SIDDHANT_WORK/experiments/J1-FINAL/decision.json",
+  "prereg": "preregistration-judge-ship.md",
+  "prereg_sha256": "e0560f8c43863e5d0b96a7011af4244750589c956b1d5db9455ff22336d7faf8",
+  "constants_sha256": "adb236b86fe5b1199c9f72b2177fcff394c8242804a091dc6948c8c982a012f8",
+  "k_eval": 4,
+  "cap_eval": 4096,
+  "judge": {
+    "per_case_prior_s": 6.0,
+    "reserve_base_s": 20.0,
+    "reserve_per_case_s": 6.0,
+    "reserve_max_frac": 0.5,
+    "min_judge_s": 30.0
+  },
+  "ra_fallback": {
+    "tau": 0.49278798937,
+    "normalizers": {
+      "Qwen/Qwen3.5-4B": {
+        "wait": {
+          "mean": 2.099609375,
+          "std": 0.7030709563784522,
+          "n": 40,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.5859297198173642,
+          "std": 0.39789776303236585,
+          "n": 40,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.29272468521658623,
+          "std": 0.09798246312445898,
+          "n": 40,
+          "std_rule": "own"
+        }
+      },
+      "Skywork/Skywork-OR1-Math-7B": {
+        "wait": {
+          "mean": 11.50247804931812,
+          "std": 3.953566936296032,
+          "n": 29,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.7826990216809722,
+          "std": 0.2685585299705906,
+          "n": 29,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.15190056355547554,
+          "std": 0.05410149053417375,
+          "n": 29,
+          "std_rule": "own"
+        }
+      },
+      "allenai/Olmo-3-7B-Think": {
+        "wait": {
+          "mean": 5.707757781726982,
+          "std": 1.5256179582811558,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.7527069047514312,
+          "std": 0.3308325748625474,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.35294868221196035,
+          "std": 0.09340051929091081,
+          "n": 10,
+          "std_rule": "own"
+        }
+      },
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+        "wait": {
+          "mean": 0.1864963107638889,
+          "std": 0.19136489609812365,
+          "n": 36,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.33098554122944923,
+          "std": 0.33610343884391564,
+          "n": 36,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.3626358936626828,
+          "std": 0.11886914746043681,
+          "n": 36,
+          "std_rule": "own"
+        }
+      }
+    },
+    "constants_sha256": "07249bea2c59be2d9fa2b46e727e0e8dc09a9386f7fefe540b2ef70772dcadc3"
+  },
+  "budget": {
+    "total_s": 2700.0,
+    "weights": {
+      "Qwen/Qwen3.5-4B": 1.0,
+      "Skywork/Skywork-OR1-Math-7B": 1.0,
+      "allenai/Olmo-3-7B-Think": 1.5,
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 1.5
+    },
+    "step_a": {
+      "Qwen/Qwen3.5-4B": 0.03,
+      "Skywork/Skywork-OR1-Math-7B": 0.03,
+      "allenai/Olmo-3-7B-Think": 0.05,
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 0.05
+    },
+    "step_a_default": 0.05,
+    "step_b": 0.001,
+    "est_margin": 1.1,
+    "forced_base_s": 10.0,
+    "forced_per_seq_s": 0.5,
+    "max_seqs": 48,
+    "b1_min_left_s": 120.0
+  },
+  "min_call_s": 30.0,
+  "modules_sha256": {
+    "aimo_v1_runtime.py": "398b076e3f995346735d36044401dc3d7970c6660a5591bab9b765cf53f29587",
+    "aimo_v2_features.py": "014f1270eef9a8e648112e9ba9c62bed6b9e69940ace7f944bc5c5d42193a582",
+    "aimo_v2_sampler.py": "dd836e772f2d956350b0077b8f0ed4a93c5e059fdfec9d63ac9105aae77ac66c",
+    "aimo_v3_features.py": "88c673a53cff084989cb887fe675a7d22fd4f9952545ed5ccea45fe76876f1a3",
+    "aimo_v3_sampler.py": "0f7bfe518979acb7e951b5a446aed91f4efc9ace8af944bbf8a6bdb1a91a2b80",
+    "aimo_v3_budget.py": "e49b024099e09e3099beaf1e9055a53a7f50fe42fdd0f528c5078fd1c25f5cf9",
+    "aimo_j_sampler.py": "0d37fe5eb9d0c73936370e81e76521373160577367bbe5c7e3ef64d03711ce2e",
+    "aimo_judge_v1.py": "d5a5e42a2d6e114d4c110388ac4b4b30c9d2b4156b5e1fb090960ea9150e72e4",
+    "aimo_judge_hf.py": "163fa34c629fccacac8f6e3437966ece7059f6ae7ba8302ae04bb14f5d2dd0b9"
+  },
+  "fallback_constant": true
+}

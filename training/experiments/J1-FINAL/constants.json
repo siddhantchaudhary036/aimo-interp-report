@@ -1,0 +1,16 @@
+{
+  "schema": "small-j1 constants v1",
+  "created": "2026-10-14T08:55:29",
+  "arm": "V",
+  "tau": 0.119826407399,
+  "questions": [
+    "S1",
+    "S2"
+  ],
+  "judge": "openai/gpt-oss-120b",
+  "judge_date": "2026-10-13",
+  "k_eval": 4,
+  "cap_eval": 4096,
+  "prereg": "preregistration-judge-ship.md",
+  "prereg_sha256": "e0560f8c43863e5d0b96a7011af4244750589c956b1d5db9455ff22336d7faf8"
+}

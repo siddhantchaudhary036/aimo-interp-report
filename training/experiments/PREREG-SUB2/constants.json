@@ -1,0 +1,240 @@
+{
+  "schema": "prereg-sub2 constants v1",
+  "created": "2026-10-11T01:35:01",
+  "agent": "Siddhant's agent",
+  "prereg_frozen_sha256": "695fd56fc8c5cd0a5e903709e86b52998a1b445d3ec0cac45d6bea86f1f9bc90",
+  "k_eval": 4,
+  "cap_eval": 4096,
+  "tail_n": 512,
+  "signs": {
+    "X-ansminp": 1,
+    "X-wait": -1,
+    "RA": 1,
+    "AGT": 1,
+    "B1-": -1
+  },
+  "registration_order": [
+    "X-ansminp",
+    "X-wait",
+    "RA",
+    "AGT",
+    "B1-"
+  ],
+  "tau": {
+    "X-ansminp": -0.38328000631,
+    "X-wait": -0.473599476169,
+    "RA": 0.388566004546,
+    "AGT": 0.405634792504,
+    "B1-": -0.129648390476,
+    "C4": 0.625
+  },
+  "normalizers": {
+    "schema": "prereg-sub2 \u00a73.4",
+    "trace": {
+      "Qwen/Qwen3.5-4B": {
+        "wait": {
+          "mean": 2.0577566964285716,
+          "std": 0.5362906080734439,
+          "n": 14,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.4599468826344172,
+          "std": 0.42993088057110196,
+          "n": 14,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.2858718284281037,
+          "std": 0.09326241394541993,
+          "n": 14,
+          "std_rule": "own"
+        }
+      },
+      "Skywork/Skywork-OR1-Math-7B": {
+        "wait": {
+          "mean": 10.721842447916666,
+          "std": 1.1542064967248244,
+          "n": 3,
+          "std_rule": "pooled_within_model"
+        },
+        "ansminp": {
+          "mean": 0.7595940129819351,
+          "std": 0.3707360445394154,
+          "n": 3,
+          "std_rule": "pooled_within_model"
+        },
+        "tailconf": {
+          "mean": -0.1582886588294059,
+          "std": 0.0905788267950531,
+          "n": 3,
+          "std_rule": "pooled_within_model"
+        }
+      },
+      "allenai/Olmo-3-7B-Think": {
+        "wait": {
+          "mean": 5.707757781726982,
+          "std": 1.5256179582811558,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.7527069047514312,
+          "std": 0.3308325748625474,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.35294868221196035,
+          "std": 0.0934005192909108,
+          "n": 10,
+          "std_rule": "own"
+        }
+      },
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+        "wait": {
+          "mean": 0.140380859375,
+          "std": 0.11913587216762167,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "ansminp": {
+          "mean": 0.3123371241106169,
+          "std": 0.3262600565000409,
+          "n": 10,
+          "std_rule": "own"
+        },
+        "tailconf": {
+          "mean": -0.34039845036071104,
+          "std": 0.09566907291093299,
+          "n": 10,
+          "std_rule": "own"
+        }
+      }
+    },
+    "b1_min20": {
+      "Qwen/Qwen3.5-4B": {
+        "mean": -5.318562146568431,
+        "std": 1.1813379837783078,
+        "n": 100,
+        "source": "RUN-S-011 prefill_v1 ref100 (kind=ref)"
+      },
+      "Skywork/Skywork-OR1-Math-7B": {
+        "mean": -7.3561730513797245,
+        "std": 1.6641984178044482,
+        "n": 100,
+        "source": "RUN-S-011 prefill_v1 ref100 (kind=ref)"
+      },
+      "allenai/Olmo-3-7B-Think": {
+        "mean": -4.843818509666446,
+        "std": 1.1576535670447428,
+        "n": 100,
+        "source": "RUN-S-011 prefill_v1 ref100 (kind=ref)"
+      },
+      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+        "mean": -4.95789828821087,
+        "std": 1.0621007374406732,
+        "n": 100,
+        "source": "RUN-S-011 prefill_v1 ref100 (kind=ref)"
+      }
+    },
+    "source": "SIDDHANT_WORK/features/train_e1.csv (37 small train rows at E1, label-free)",
+    "k_eval": 4,
+    "cap_eval": 4096
+  },
+  "train": {
+    "X-ansminp": {
+      "problem_balanced_accuracy": 0.706140350877193,
+      "class_balanced_pb_acc": 0.7152777777777779,
+      "accuracy": 0.6764705882352942,
+      "auroc": 0.6666666666666666,
+      "auroc_ci": [
+        0.4683459595959595,
+        0.8965869106263195
+      ],
+      "permutation_p": 0.08045977011494253,
+      "permutation_p_holm": 0.3218390804597701,
+      "run_id": "RUN-S-034"
+    },
+    "X-wait": {
+      "problem_balanced_accuracy": 0.6578947368421051,
+      "class_balanced_pb_acc": 0.6398809523809523,
+      "accuracy": 0.6176470588235294,
+      "auroc": 0.54375,
+      "auroc_ci": [
+        0.2726840909090909,
+        0.9285714285714286
+      ],
+      "permutation_p": 0.18790604697651175,
+      "permutation_p_holm": 0.5517241379310345,
+      "run_id": "RUN-S-035"
+    },
+    "RA": {
+      "problem_balanced_accuracy": 0.7982456140350878,
+      "class_balanced_pb_acc": 0.7807539682539683,
+      "accuracy": 0.7647058823529411,
+      "auroc": 0.6583333333333334,
+      "auroc_ci": [
+        0.3870347394540943,
+        0.9923447204968944
+      ],
+      "permutation_p": 0.01199400299850075,
+      "permutation_p_holm": 0.05997001499250375,
+      "run_id": "RUN-S-036"
+    },
+    "AGT": {
+      "problem_balanced_accuracy": 0.6710526315789473,
+      "class_balanced_pb_acc": 0.5982142857142857,
+      "accuracy": 0.7352941176470589,
+      "auroc": 0.6270833333333333,
+      "auroc_ci": [
+        0.3519897959183674,
+        0.860314816670006
+      ],
+      "permutation_p": 0.1839080459770115,
+      "permutation_p_holm": 0.5517241379310345,
+      "run_id": "RUN-S-037"
+    },
+    "B1-": {
+      "problem_balanced_accuracy": 0.5701754385964912,
+      "class_balanced_pb_acc": 0.5555555555555556,
+      "accuracy": 0.5588235294117647,
+      "auroc": 0.6833333333333333,
+      "auroc_ci": [
+        0.5172270114942528,
+        0.8866726190476191
+      ],
+      "permutation_p": 0.3963018490754623,
+      "permutation_p_holm": 0.5517241379310345,
+      "run_id": "RUN-S-038"
+    },
+    "C4": {
+      "problem_balanced_accuracy": 0.5482456140350878,
+      "class_balanced_pb_acc": 0.560515873015873,
+      "accuracy": 0.5588235294117647,
+      "auroc": 0.5770833333333333,
+      "auroc_ci": [
+        0.32865590292060876,
+        0.7868450247482504
+      ],
+      "permutation_p": 0.5987006496751625,
+      "permutation_p_holm": null,
+      "run_id": "C4-report-only"
+    }
+  },
+  "g2_candidate_order": [
+    "RA",
+    "X-ansminp",
+    "AGT",
+    "X-wait",
+    "B1-"
+  ],
+  "run_ids": {
+    "X-ansminp": "RUN-S-034",
+    "X-wait": "RUN-S-035",
+    "RA": "RUN-S-036",
+    "AGT": "RUN-S-037",
+    "B1-": "RUN-S-038"
+  },
+  "features_sha256": "922b07de6a186a6cb6b3b251f7217f0f6e0b12bc0f123554a807ac353f813ff0"
+}

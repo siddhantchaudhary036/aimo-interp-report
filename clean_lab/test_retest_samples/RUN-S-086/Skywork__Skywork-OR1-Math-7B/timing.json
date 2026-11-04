@@ -1,0 +1,13 @@
+{
+ "model_id": "Skywork/Skywork-OR1-Math-7B",
+ "download_s": 0.2,
+ "engine_init_s": 90.4,
+ "gen_s": 0.0,
+ "n_samples": 0,
+ "new_tokens": 0,
+ "tok_s": null,
+ "wall_s": 93.8,
+ "tokenizer_class": "Qwen2Tokenizer",
+ "tokenizer_replaced": false,
+ "tokenizer_checked": true
+}

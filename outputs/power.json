@@ -1,0 +1,493 @@
+{
+ "design": "Generative model (one benchmark):\n  - each problem has 3 models; each case draws an accuracy p from the clean lab's empirical case accuracies\n    (pooled over its 36 samples) and a TRUE class: fragile with probability pi (one random family drops by delta,\n    the other by 0), else robust (no drop);\n  - observed labels come from a sampling recipe (n0 originals, nf per family, 2 families; robust <= 0.10,\n    non-robust >= 0.25, else unlabelled), exactly as in the lab;\n  - a reader's score is  s = d * 1[truly robust] + N(0, 1), so its AUROC against the TRUE class is\n    Phi(d / sqrt 2); d = inf is a perfect robustness detector (ties broken at random within a class).\n  - problems are generated until `n_mixed` of them are mixed in the OBSERVED labels (>= 1 robust and >= 1\n    non-robust labelled case); the reader is scored by within-problem pairwise accuracy (WPA) against the\n    observed labels, one-sided within-problem label-permutation test at alpha 0.05 (500 permutations).\nWorlds:\n  lab-fit   : pi and delta from the lab's empirical-Bayes fit (2.2% of family drops at 0.50 -> pi 0.044, delta 0.5)\n  fragile25 : pi 0.25, delta 0.30 (a population where fragility is common)\nRecipes: lab (16 / 10 + 10) and the calculator's <=5% recipe for 2 families (34 / 34 + 34).\nAlso reports the expected WPA and the across-case AUROC that each reader reaches against the observed labels\n(the attenuation the label noise imposes), and the label's reliability (phi coefficient of the observed label\nwith the true class, among labelled cases) in each world.\n",
+ "worlds": {
+  "lab-fit": {
+   "pi": 0.044,
+   "delta": 0.5,
+   "recipes": {
+    "lab 16/10+10": {
+     "reliability": {
+      "labelled_share": 0.813,
+      "phi_label_truth": 0.457,
+      "P_truly_robust_given_robust_label": 0.992,
+      "P_truly_robust_given_nonrobust_label": 0.716,
+      "auroc_ceiling_across_cases": 0.638
+     },
+     "readers": {
+      "AUROC 0.65": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.546,
+        "power_p05": 0.033
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.551,
+        "power_p05": 0.11
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.539,
+        "power_p05": 0.103
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.54,
+        "power_p05": 0.223
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.541,
+        "power_p05": 0.393
+       }
+      ],
+      "AUROC 0.75": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.576,
+        "power_p05": 0.07
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.567,
+        "power_p05": 0.13
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.57,
+        "power_p05": 0.27
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.566,
+        "power_p05": 0.407
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.571,
+        "power_p05": 0.74
+       }
+      ],
+      "AUROC 0.85": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.603,
+        "power_p05": 0.083
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.606,
+        "power_p05": 0.227
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.592,
+        "power_p05": 0.417
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.598,
+        "power_p05": 0.69
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.592,
+        "power_p05": 0.88
+       }
+      ],
+      "perfect detector": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.641,
+        "power_p05": 0.16
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.653,
+        "power_p05": 0.437
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.641,
+        "power_p05": 0.71
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.638,
+        "power_p05": 0.943
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.637,
+        "power_p05": 1.0
+       }
+      ]
+     }
+    },
+    "calculator 34/34+34": {
+     "reliability": {
+      "labelled_share": 0.85,
+      "phi_label_truth": 0.808,
+      "P_truly_robust_given_robust_label": 0.994,
+      "P_truly_robust_given_nonrobust_label": 0.243,
+      "auroc_ceiling_across_cases": 0.875
+     },
+     "readers": {
+      "AUROC 0.65": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.608,
+        "power_p05": 0.073
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.617,
+        "power_p05": 0.287
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.607,
+        "power_p05": 0.5
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.609,
+        "power_p05": 0.81
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.616,
+        "power_p05": 0.98
+       }
+      ],
+      "AUROC 0.75": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.699,
+        "power_p05": 0.233
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.683,
+        "power_p05": 0.563
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.683,
+        "power_p05": 0.917
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.684,
+        "power_p05": 0.993
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.685,
+        "power_p05": 1.0
+       }
+      ],
+      "AUROC 0.85": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.763,
+        "power_p05": 0.4
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.757,
+        "power_p05": 0.83
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.765,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.764,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.76,
+        "power_p05": 1.0
+       }
+      ],
+      "perfect detector": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.877,
+        "power_p05": 0.753
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.871,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.874,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.87,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.874,
+        "power_p05": 1.0
+       }
+      ]
+     }
+    }
+   }
+  },
+  "fragile25": {
+   "pi": 0.25,
+   "delta": 0.3,
+   "recipes": {
+    "lab 16/10+10": {
+     "reliability": {
+      "labelled_share": 0.793,
+      "phi_label_truth": 0.586,
+      "P_truly_robust_given_robust_label": 0.909,
+      "P_truly_robust_given_nonrobust_label": 0.338,
+      "auroc_ceiling_across_cases": 0.786
+     },
+     "readers": {
+      "AUROC 0.65": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.609,
+        "power_p05": 0.093
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.587,
+        "power_p05": 0.19
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.586,
+        "power_p05": 0.377
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.589,
+        "power_p05": 0.64
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.584,
+        "power_p05": 0.853
+       }
+      ],
+      "AUROC 0.75": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.63,
+        "power_p05": 0.153
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.646,
+        "power_p05": 0.383
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.643,
+        "power_p05": 0.747
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.643,
+        "power_p05": 0.937
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.643,
+        "power_p05": 1.0
+       }
+      ],
+      "AUROC 0.85": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.684,
+        "power_p05": 0.22
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.709,
+        "power_p05": 0.67
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.703,
+        "power_p05": 0.957
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.698,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.702,
+        "power_p05": 1.0
+       }
+      ],
+      "perfect detector": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.787,
+        "power_p05": 0.453
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.792,
+        "power_p05": 0.91
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.781,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.787,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.785,
+        "power_p05": 1.0
+       }
+      ]
+     }
+    },
+    "calculator 34/34+34": {
+     "reliability": {
+      "labelled_share": 0.814,
+      "phi_label_truth": 0.842,
+      "P_truly_robust_given_robust_label": 0.949,
+      "P_truly_robust_given_nonrobust_label": 0.06,
+      "auroc_ceiling_across_cases": 0.944
+     },
+     "readers": {
+      "AUROC 0.65": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.64,
+        "power_p05": 0.127
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.638,
+        "power_p05": 0.327
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.634,
+        "power_p05": 0.673
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.631,
+        "power_p05": 0.917
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.631,
+        "power_p05": 1.0
+       }
+      ],
+      "AUROC 0.75": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.744,
+        "power_p05": 0.33
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.718,
+        "power_p05": 0.67
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.72,
+        "power_p05": 0.987
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.722,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.722,
+        "power_p05": 1.0
+       }
+      ],
+      "AUROC 0.85": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.811,
+        "power_p05": 0.533
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.806,
+        "power_p05": 0.957
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.806,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.811,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.811,
+        "power_p05": 1.0
+       }
+      ],
+      "perfect detector": [
+       {
+        "n_mixed": 7,
+        "mean_wpa": 0.941,
+        "power_p05": 0.923
+       },
+       {
+        "n_mixed": 20,
+        "mean_wpa": 0.946,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 50,
+        "mean_wpa": 0.946,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 100,
+        "mean_wpa": 0.946,
+        "power_p05": 1.0
+       },
+       {
+        "n_mixed": 200,
+        "mean_wpa": 0.947,
+        "power_p05": 1.0
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

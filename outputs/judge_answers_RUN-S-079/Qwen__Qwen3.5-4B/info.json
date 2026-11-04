@@ -1,0 +1,140 @@
+{
+ "run_id": "RUN-S-079",
+ "judge": "Qwen/Qwen3.5-4B",
+ "version": "judge-v2",
+ "n_items": 295,
+ "n_requests": 4839,
+ "prompt_tokens": 23935139,
+ "max_model_len": 17408,
+ "tokenize_s": 31.4,
+ "tokenizer_class": "Qwen2Tokenizer",
+ "tokenizer_replaced": false,
+ "tokenizer_checked": true,
+ "engine": "vllm",
+ "engine_init_s": 262.6,
+ "engine_kwargs": {
+  "dtype": "bfloat16",
+  "max_model_len": 17408,
+  "gpu_memory_utilization": 0.9,
+  "enable_prefix_caching": true,
+  "seed": 1234,
+  "generation_config": "vllm",
+  "limit_mm_per_prompt": {
+   "image": 0,
+   "video": 0
+  },
+  "skip_tokenizer_init": true
+ },
+ "engine_errors": [],
+ "canary": [
+  {
+   "p_yes": 0.992427443893164,
+   "mass": 0.9457
+  },
+  {
+   "p_yes": 0.8169437287283134,
+   "mass": 0.9994
+  }
+ ],
+ "chunks": [
+  {
+   "items": 0,
+   "requests": 590,
+   "s": 24.7
+  },
+  {
+   "items": 16,
+   "requests": 592,
+   "s": 25.5
+  },
+  {
+   "items": 32,
+   "requests": 592,
+   "s": 28.0
+  },
+  {
+   "items": 48,
+   "requests": 592,
+   "s": 27.4
+  },
+  {
+   "items": 64,
+   "requests": 536,
+   "s": 25.3
+  },
+  {
+   "items": 80,
+   "requests": 144,
+   "s": 11.1
+  },
+  {
+   "items": 96,
+   "requests": 144,
+   "s": 12.9
+  },
+  {
+   "items": 112,
+   "requests": 144,
+   "s": 11.2
+  },
+  {
+   "items": 128,
+   "requests": 144,
+   "s": 10.8
+  },
+  {
+   "items": 144,
+   "requests": 144,
+   "s": 11.2
+  },
+  {
+   "items": 160,
+   "requests": 144,
+   "s": 11.0
+  },
+  {
+   "items": 176,
+   "requests": 144,
+   "s": 11.7
+  },
+  {
+   "items": 192,
+   "requests": 144,
+   "s": 11.4
+  },
+  {
+   "items": 208,
+   "requests": 144,
+   "s": 11.8
+  },
+  {
+   "items": 224,
+   "requests": 144,
+   "s": 11.9
+  },
+  {
+   "items": 240,
+   "requests": 144,
+   "s": 11.4
+  },
+  {
+   "items": 256,
+   "requests": 144,
+   "s": 11.4
+  },
+  {
+   "items": 272,
+   "requests": 144,
+   "s": 11.6
+  },
+  {
+   "items": 288,
+   "requests": 63,
+   "s": 5.3
+  }
+ ],
+ "gen_s": 365.9,
+ "total_s": 663.0,
+ "n_answers": 4839,
+ "mass_lt_0_5": 0
+}
