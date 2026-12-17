@@ -1,0 +1,1786 @@
+{
+ "design": "Same generative model, reader model and within-problem permutation test as power.py, generalised to F families and to\nper-family drops drawn from an empirical-Bayes mixture. Problems have 3 cases (3 models); a benchmark is generated until\nm problems are mixed in the OBSERVED labels; readers are scored by WPA against the observed labels; one-sided\nwithin-problem label-permutation test at alpha 0.05.\n\nParts\n  A  fragility grid: pi in {0.02, 0.044, 0.10, 0.15, 0.25, 0.40} x drop size delta in {0.20, 0.30, 0.50}; lab\n     accuracies; recipes lab 16/10x2 and calculator 34/34x2.\n  B  recipe grid: worlds lab-fit (pi 0.044, delta 0.5) and fragile25 (pi 0.25, delta 0.3); recipes dev 8/6x3,\n     10/10x3, lab 16/10x2, 34/34x2, 34/34x3, 64/64x3, 34/34x5 (one random family drops when a case is fragile).\n  C  dev-fit world: case accuracies from the dev split, per-family drops i.i.d. from the dev empirical-Bayes prior G\n     (3 families, a real mixture of drop sizes); recipes dev 8/6x3 and 34/34x3.\n  D  uncertainty in pi: problem-level bootstrap (B = 200) of the lab empirical-Bayes fit; pi = 2 x G-mass at >= 0.25\n     (the convention behind the lab-fit 0.044); power at the 2.5 / 50 / 97.5% quantiles of pi, delta 0.5.\nReaders: perfect detector and true AUROC 0.75. m in {7, 20, 50, 100}. 200 benchmarks per cell, 300 permutations.",
+ "quick": false,
+ "nsim": 200,
+ "nperm": 300,
+ "dev_fit_G": {
+  "-0.00": 0.9525,
+  "+0.05": 0.0108,
+  "+0.50": 0.0035,
+  "+0.55": 0.0233,
+  "+0.60": 0.0012,
+  "+0.85": 0.0087
+ },
+ "pi_bootstrap": {
+  "B": 200,
+  "pi_quantiles": {
+   "q025": 0.0,
+   "q50": 0.0398,
+   "q975": 0.0895
+  },
+  "share_pi_zero": 0.05,
+  "pi_mean": 0.0428
+ },
+ "cells": {
+  "A|pi=0.02|delta=0.2|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.574,
+   "power_p05": 0.5
+  },
+  "A|pi=0.02|delta=0.2|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.579,
+   "power_p05": 0.15
+  },
+  "A|pi=0.02|delta=0.2|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.576,
+   "power_p05": 0.315
+  },
+  "A|pi=0.02|delta=0.2|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.57,
+   "power_p05": 0.055
+  },
+  "A|pi=0.02|delta=0.2|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.645,
+   "power_p05": 0.955
+  },
+  "A|pi=0.02|delta=0.2|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.642,
+   "power_p05": 0.395
+  },
+  "A|pi=0.02|delta=0.2|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.639,
+   "power_p05": 0.72
+  },
+  "A|pi=0.02|delta=0.2|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.647,
+   "power_p05": 0.125
+  },
+  "A|pi=0.02|delta=0.2|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.518,
+   "power_p05": 0.085
+  },
+  "A|pi=0.02|delta=0.2|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.521,
+   "power_p05": 0.05
+  },
+  "A|pi=0.02|delta=0.2|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.515,
+   "power_p05": 0.065
+  },
+  "A|pi=0.02|delta=0.2|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.519,
+   "power_p05": 0.02
+  },
+  "A|pi=0.02|delta=0.2|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.538,
+   "power_p05": 0.195
+  },
+  "A|pi=0.02|delta=0.2|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.538,
+   "power_p05": 0.075
+  },
+  "A|pi=0.02|delta=0.2|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.542,
+   "power_p05": 0.125
+  },
+  "A|pi=0.02|delta=0.2|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.528,
+   "power_p05": 0.055
+  },
+  "A|pi=0.02|delta=0.3|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.623,
+   "power_p05": 0.84
+  },
+  "A|pi=0.02|delta=0.3|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.632,
+   "power_p05": 0.35
+  },
+  "A|pi=0.02|delta=0.3|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.618,
+   "power_p05": 0.57
+  },
+  "A|pi=0.02|delta=0.3|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.614,
+   "power_p05": 0.14
+  },
+  "A|pi=0.02|delta=0.3|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.743,
+   "power_p05": 1.0
+  },
+  "A|pi=0.02|delta=0.3|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.737,
+   "power_p05": 0.76
+  },
+  "A|pi=0.02|delta=0.3|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.738,
+   "power_p05": 0.97
+  },
+  "A|pi=0.02|delta=0.3|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.743,
+   "power_p05": 0.355
+  },
+  "A|pi=0.02|delta=0.3|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.525,
+   "power_p05": 0.135
+  },
+  "A|pi=0.02|delta=0.3|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.521,
+   "power_p05": 0.05
+  },
+  "A|pi=0.02|delta=0.3|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.528,
+   "power_p05": 0.12
+  },
+  "A|pi=0.02|delta=0.3|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.514,
+   "power_p05": 0.025
+  },
+  "A|pi=0.02|delta=0.3|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.551,
+   "power_p05": 0.345
+  },
+  "A|pi=0.02|delta=0.3|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.544,
+   "power_p05": 0.065
+  },
+  "A|pi=0.02|delta=0.3|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.556,
+   "power_p05": 0.19
+  },
+  "A|pi=0.02|delta=0.3|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.549,
+   "power_p05": 0.05
+  },
+  "A|pi=0.02|delta=0.5|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.645,
+   "power_p05": 0.97
+  },
+  "A|pi=0.02|delta=0.5|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.64,
+   "power_p05": 0.355
+  },
+  "A|pi=0.02|delta=0.5|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.642,
+   "power_p05": 0.73
+  },
+  "A|pi=0.02|delta=0.5|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.649,
+   "power_p05": 0.185
+  },
+  "A|pi=0.02|delta=0.5|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.78,
+   "power_p05": 1.0
+  },
+  "A|pi=0.02|delta=0.5|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.783,
+   "power_p05": 0.915
+  },
+  "A|pi=0.02|delta=0.5|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.794,
+   "power_p05": 1.0
+  },
+  "A|pi=0.02|delta=0.5|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.803,
+   "power_p05": 0.515
+  },
+  "A|pi=0.02|delta=0.5|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.534,
+   "power_p05": 0.15
+  },
+  "A|pi=0.02|delta=0.5|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.525,
+   "power_p05": 0.075
+  },
+  "A|pi=0.02|delta=0.5|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.538,
+   "power_p05": 0.125
+  },
+  "A|pi=0.02|delta=0.5|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.533,
+   "power_p05": 0.06
+  },
+  "A|pi=0.02|delta=0.5|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.576,
+   "power_p05": 0.515
+  },
+  "A|pi=0.02|delta=0.5|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.588,
+   "power_p05": 0.17
+  },
+  "A|pi=0.02|delta=0.5|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.566,
+   "power_p05": 0.265
+  },
+  "A|pi=0.02|delta=0.5|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.568,
+   "power_p05": 0.065
+  },
+  "A|pi=0.044|delta=0.2|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.622,
+   "power_p05": 0.87
+  },
+  "A|pi=0.044|delta=0.2|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.603,
+   "power_p05": 0.24
+  },
+  "A|pi=0.044|delta=0.2|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.622,
+   "power_p05": 0.6
+  },
+  "A|pi=0.044|delta=0.2|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.619,
+   "power_p05": 0.135
+  },
+  "A|pi=0.044|delta=0.2|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.735,
+   "power_p05": 1.0
+  },
+  "A|pi=0.044|delta=0.2|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.734,
+   "power_p05": 0.74
+  },
+  "A|pi=0.044|delta=0.2|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.732,
+   "power_p05": 0.975
+  },
+  "A|pi=0.044|delta=0.2|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.733,
+   "power_p05": 0.335
+  },
+  "A|pi=0.044|delta=0.2|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.534,
+   "power_p05": 0.16
+  },
+  "A|pi=0.044|delta=0.2|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.539,
+   "power_p05": 0.065
+  },
+  "A|pi=0.044|delta=0.2|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.539,
+   "power_p05": 0.145
+  },
+  "A|pi=0.044|delta=0.2|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.519,
+   "power_p05": 0.05
+  },
+  "A|pi=0.044|delta=0.2|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.561,
+   "power_p05": 0.355
+  },
+  "A|pi=0.044|delta=0.2|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.559,
+   "power_p05": 0.125
+  },
+  "A|pi=0.044|delta=0.2|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.566,
+   "power_p05": 0.295
+  },
+  "A|pi=0.044|delta=0.2|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.541,
+   "power_p05": 0.065
+  },
+  "A|pi=0.044|delta=0.3|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.667,
+   "power_p05": 0.98
+  },
+  "A|pi=0.044|delta=0.3|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.659,
+   "power_p05": 0.415
+  },
+  "A|pi=0.044|delta=0.3|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.67,
+   "power_p05": 0.845
+  },
+  "A|pi=0.044|delta=0.3|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.674,
+   "power_p05": 0.205
+  },
+  "A|pi=0.044|delta=0.3|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.834,
+   "power_p05": 1.0
+  },
+  "A|pi=0.044|delta=0.3|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.836,
+   "power_p05": 0.98
+  },
+  "A|pi=0.044|delta=0.3|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.844,
+   "power_p05": 1.0
+  },
+  "A|pi=0.044|delta=0.3|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.838,
+   "power_p05": 0.625
+  },
+  "A|pi=0.044|delta=0.3|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.547,
+   "power_p05": 0.29
+  },
+  "A|pi=0.044|delta=0.3|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.554,
+   "power_p05": 0.08
+  },
+  "A|pi=0.044|delta=0.3|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.549,
+   "power_p05": 0.17
+  },
+  "A|pi=0.044|delta=0.3|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.561,
+   "power_p05": 0.07
+  },
+  "A|pi=0.044|delta=0.3|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.596,
+   "power_p05": 0.655
+  },
+  "A|pi=0.044|delta=0.3|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.593,
+   "power_p05": 0.23
+  },
+  "A|pi=0.044|delta=0.3|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.605,
+   "power_p05": 0.45
+  },
+  "A|pi=0.044|delta=0.3|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.601,
+   "power_p05": 0.1
+  },
+  "A|pi=0.044|delta=0.5|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.688,
+   "power_p05": 0.995
+  },
+  "A|pi=0.044|delta=0.5|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.692,
+   "power_p05": 0.555
+  },
+  "A|pi=0.044|delta=0.5|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.691,
+   "power_p05": 0.925
+  },
+  "A|pi=0.044|delta=0.5|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.677,
+   "power_p05": 0.22
+  },
+  "A|pi=0.044|delta=0.5|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.873,
+   "power_p05": 1.0
+  },
+  "A|pi=0.044|delta=0.5|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.865,
+   "power_p05": 1.0
+  },
+  "A|pi=0.044|delta=0.5|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.877,
+   "power_p05": 1.0
+  },
+  "A|pi=0.044|delta=0.5|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.866,
+   "power_p05": 0.7
+  },
+  "A|pi=0.044|delta=0.5|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.57,
+   "power_p05": 0.445
+  },
+  "A|pi=0.044|delta=0.5|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.571,
+   "power_p05": 0.15
+  },
+  "A|pi=0.044|delta=0.5|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.574,
+   "power_p05": 0.325
+  },
+  "A|pi=0.044|delta=0.5|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.576,
+   "power_p05": 0.06
+  },
+  "A|pi=0.044|delta=0.5|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.641,
+   "power_p05": 0.93
+  },
+  "A|pi=0.044|delta=0.5|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.633,
+   "power_p05": 0.325
+  },
+  "A|pi=0.044|delta=0.5|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.633,
+   "power_p05": 0.64
+  },
+  "A|pi=0.044|delta=0.5|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.642,
+   "power_p05": 0.19
+  },
+  "A|pi=0.15|delta=0.2|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.686,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.2|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.688,
+   "power_p05": 0.56
+  },
+  "A|pi=0.15|delta=0.2|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.69,
+   "power_p05": 0.905
+  },
+  "A|pi=0.15|delta=0.2|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.668,
+   "power_p05": 0.175
+  },
+  "A|pi=0.15|delta=0.2|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.866,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.2|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.875,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.2|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.862,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.2|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.877,
+   "power_p05": 0.75
+  },
+  "A|pi=0.15|delta=0.2|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.577,
+   "power_p05": 0.465
+  },
+  "A|pi=0.15|delta=0.2|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.577,
+   "power_p05": 0.165
+  },
+  "A|pi=0.15|delta=0.2|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.582,
+   "power_p05": 0.315
+  },
+  "A|pi=0.15|delta=0.2|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.583,
+   "power_p05": 0.09
+  },
+  "A|pi=0.15|delta=0.2|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.658,
+   "power_p05": 0.96
+  },
+  "A|pi=0.15|delta=0.2|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.671,
+   "power_p05": 0.47
+  },
+  "A|pi=0.15|delta=0.2|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.657,
+   "power_p05": 0.8
+  },
+  "A|pi=0.15|delta=0.2|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.67,
+   "power_p05": 0.19
+  },
+  "A|pi=0.15|delta=0.3|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.719,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.3|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.722,
+   "power_p05": 0.75
+  },
+  "A|pi=0.15|delta=0.3|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.716,
+   "power_p05": 0.985
+  },
+  "A|pi=0.15|delta=0.3|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.728,
+   "power_p05": 0.29
+  },
+  "A|pi=0.15|delta=0.3|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.93,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.3|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.933,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.3|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.926,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.3|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.935,
+   "power_p05": 0.905
+  },
+  "A|pi=0.15|delta=0.3|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.618,
+   "power_p05": 0.8
+  },
+  "A|pi=0.15|delta=0.3|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.603,
+   "power_p05": 0.23
+  },
+  "A|pi=0.15|delta=0.3|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.621,
+   "power_p05": 0.565
+  },
+  "A|pi=0.15|delta=0.3|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.619,
+   "power_p05": 0.14
+  },
+  "A|pi=0.15|delta=0.3|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.729,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.3|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.725,
+   "power_p05": 0.69
+  },
+  "A|pi=0.15|delta=0.3|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.729,
+   "power_p05": 0.97
+  },
+  "A|pi=0.15|delta=0.3|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.737,
+   "power_p05": 0.345
+  },
+  "A|pi=0.15|delta=0.5|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.728,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.5|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.728,
+   "power_p05": 0.775
+  },
+  "A|pi=0.15|delta=0.5|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.727,
+   "power_p05": 0.99
+  },
+  "A|pi=0.15|delta=0.5|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.716,
+   "power_p05": 0.285
+  },
+  "A|pi=0.15|delta=0.5|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.95,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.5|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.948,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.5|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.948,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.5|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.944,
+   "power_p05": 0.915
+  },
+  "A|pi=0.15|delta=0.5|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.647,
+   "power_p05": 0.95
+  },
+  "A|pi=0.15|delta=0.5|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.642,
+   "power_p05": 0.365
+  },
+  "A|pi=0.15|delta=0.5|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.644,
+   "power_p05": 0.745
+  },
+  "A|pi=0.15|delta=0.5|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.63,
+   "power_p05": 0.1
+  },
+  "A|pi=0.15|delta=0.5|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.789,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.5|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.787,
+   "power_p05": 0.91
+  },
+  "A|pi=0.15|delta=0.5|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.791,
+   "power_p05": 1.0
+  },
+  "A|pi=0.15|delta=0.5|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.784,
+   "power_p05": 0.465
+  },
+  "A|pi=0.1|delta=0.2|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.669,
+   "power_p05": 0.985
+  },
+  "A|pi=0.1|delta=0.2|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.659,
+   "power_p05": 0.44
+  },
+  "A|pi=0.1|delta=0.2|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.666,
+   "power_p05": 0.84
+  },
+  "A|pi=0.1|delta=0.2|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.68,
+   "power_p05": 0.21
+  },
+  "A|pi=0.1|delta=0.2|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.829,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.2|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.838,
+   "power_p05": 0.975
+  },
+  "A|pi=0.1|delta=0.2|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.831,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.2|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.846,
+   "power_p05": 0.65
+  },
+  "A|pi=0.1|delta=0.2|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.562,
+   "power_p05": 0.365
+  },
+  "A|pi=0.1|delta=0.2|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.562,
+   "power_p05": 0.15
+  },
+  "A|pi=0.1|delta=0.2|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.557,
+   "power_p05": 0.18
+  },
+  "A|pi=0.1|delta=0.2|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.565,
+   "power_p05": 0.07
+  },
+  "A|pi=0.1|delta=0.2|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.622,
+   "power_p05": 0.835
+  },
+  "A|pi=0.1|delta=0.2|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.62,
+   "power_p05": 0.295
+  },
+  "A|pi=0.1|delta=0.2|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.618,
+   "power_p05": 0.555
+  },
+  "A|pi=0.1|delta=0.2|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.609,
+   "power_p05": 0.13
+  },
+  "A|pi=0.1|delta=0.3|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.707,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.3|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.704,
+   "power_p05": 0.64
+  },
+  "A|pi=0.1|delta=0.3|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.705,
+   "power_p05": 0.96
+  },
+  "A|pi=0.1|delta=0.3|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.687,
+   "power_p05": 0.21
+  },
+  "A|pi=0.1|delta=0.3|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.908,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.3|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.902,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.3|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.911,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.3|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.908,
+   "power_p05": 0.88
+  },
+  "A|pi=0.1|delta=0.3|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.594,
+   "power_p05": 0.71
+  },
+  "A|pi=0.1|delta=0.3|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.584,
+   "power_p05": 0.17
+  },
+  "A|pi=0.1|delta=0.3|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.593,
+   "power_p05": 0.395
+  },
+  "A|pi=0.1|delta=0.3|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.577,
+   "power_p05": 0.04
+  },
+  "A|pi=0.1|delta=0.3|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.682,
+   "power_p05": 0.995
+  },
+  "A|pi=0.1|delta=0.3|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.675,
+   "power_p05": 0.515
+  },
+  "A|pi=0.1|delta=0.3|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.68,
+   "power_p05": 0.875
+  },
+  "A|pi=0.1|delta=0.3|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.7,
+   "power_p05": 0.225
+  },
+  "A|pi=0.1|delta=0.5|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.718,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.5|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.713,
+   "power_p05": 0.65
+  },
+  "A|pi=0.1|delta=0.5|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.714,
+   "power_p05": 0.99
+  },
+  "A|pi=0.1|delta=0.5|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.714,
+   "power_p05": 0.29
+  },
+  "A|pi=0.1|delta=0.5|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.932,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.5|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.931,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.5|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.933,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.5|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.936,
+   "power_p05": 0.9
+  },
+  "A|pi=0.1|delta=0.5|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.623,
+   "power_p05": 0.83
+  },
+  "A|pi=0.1|delta=0.5|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.619,
+   "power_p05": 0.285
+  },
+  "A|pi=0.1|delta=0.5|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.621,
+   "power_p05": 0.59
+  },
+  "A|pi=0.1|delta=0.5|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.609,
+   "power_p05": 0.115
+  },
+  "A|pi=0.1|delta=0.5|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.736,
+   "power_p05": 1.0
+  },
+  "A|pi=0.1|delta=0.5|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.728,
+   "power_p05": 0.74
+  },
+  "A|pi=0.1|delta=0.5|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.742,
+   "power_p05": 0.995
+  },
+  "A|pi=0.1|delta=0.5|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.733,
+   "power_p05": 0.355
+  },
+  "A|pi=0.25|delta=0.2|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.696,
+   "power_p05": 0.995
+  },
+  "A|pi=0.25|delta=0.2|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.688,
+   "power_p05": 0.59
+  },
+  "A|pi=0.25|delta=0.2|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.699,
+   "power_p05": 0.94
+  },
+  "A|pi=0.25|delta=0.2|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.697,
+   "power_p05": 0.265
+  },
+  "A|pi=0.25|delta=0.2|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.89,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.2|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.893,
+   "power_p05": 0.99
+  },
+  "A|pi=0.25|delta=0.2|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.893,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.2|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.888,
+   "power_p05": 0.795
+  },
+  "A|pi=0.25|delta=0.2|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.605,
+   "power_p05": 0.76
+  },
+  "A|pi=0.25|delta=0.2|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.6,
+   "power_p05": 0.25
+  },
+  "A|pi=0.25|delta=0.2|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.6,
+   "power_p05": 0.465
+  },
+  "A|pi=0.25|delta=0.2|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.574,
+   "power_p05": 0.04
+  },
+  "A|pi=0.25|delta=0.2|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.711,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.2|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.716,
+   "power_p05": 0.66
+  },
+  "A|pi=0.25|delta=0.2|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.71,
+   "power_p05": 0.95
+  },
+  "A|pi=0.25|delta=0.2|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.69,
+   "power_p05": 0.24
+  },
+  "A|pi=0.25|delta=0.3|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.721,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.3|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.711,
+   "power_p05": 0.65
+  },
+  "A|pi=0.25|delta=0.3|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.718,
+   "power_p05": 0.96
+  },
+  "A|pi=0.25|delta=0.3|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.709,
+   "power_p05": 0.28
+  },
+  "A|pi=0.25|delta=0.3|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.944,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.3|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.945,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.3|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.943,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.3|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.943,
+   "power_p05": 0.915
+  },
+  "A|pi=0.25|delta=0.3|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.64,
+   "power_p05": 0.925
+  },
+  "A|pi=0.25|delta=0.3|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.642,
+   "power_p05": 0.365
+  },
+  "A|pi=0.25|delta=0.3|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.641,
+   "power_p05": 0.705
+  },
+  "A|pi=0.25|delta=0.3|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.644,
+   "power_p05": 0.195
+  },
+  "A|pi=0.25|delta=0.3|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.786,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.3|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.787,
+   "power_p05": 0.88
+  },
+  "A|pi=0.25|delta=0.3|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.786,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.3|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.778,
+   "power_p05": 0.435
+  },
+  "A|pi=0.25|delta=0.5|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.73,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.5|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.732,
+   "power_p05": 0.74
+  },
+  "A|pi=0.25|delta=0.5|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.737,
+   "power_p05": 0.99
+  },
+  "A|pi=0.25|delta=0.5|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.727,
+   "power_p05": 0.305
+  },
+  "A|pi=0.25|delta=0.5|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.955,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.5|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.955,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.5|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.954,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.5|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.964,
+   "power_p05": 0.98
+  },
+  "A|pi=0.25|delta=0.5|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.672,
+   "power_p05": 0.985
+  },
+  "A|pi=0.25|delta=0.5|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.668,
+   "power_p05": 0.525
+  },
+  "A|pi=0.25|delta=0.5|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.666,
+   "power_p05": 0.85
+  },
+  "A|pi=0.25|delta=0.5|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.691,
+   "power_p05": 0.22
+  },
+  "A|pi=0.25|delta=0.5|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.844,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.5|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.848,
+   "power_p05": 0.99
+  },
+  "A|pi=0.25|delta=0.5|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.841,
+   "power_p05": 1.0
+  },
+  "A|pi=0.25|delta=0.5|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.854,
+   "power_p05": 0.74
+  },
+  "A|pi=0.4|delta=0.2|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.695,
+   "power_p05": 0.99
+  },
+  "A|pi=0.4|delta=0.2|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.683,
+   "power_p05": 0.55
+  },
+  "A|pi=0.4|delta=0.2|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.698,
+   "power_p05": 0.955
+  },
+  "A|pi=0.4|delta=0.2|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.682,
+   "power_p05": 0.23
+  },
+  "A|pi=0.4|delta=0.2|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.887,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.2|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.887,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.2|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.882,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.2|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.897,
+   "power_p05": 0.76
+  },
+  "A|pi=0.4|delta=0.2|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.619,
+   "power_p05": 0.84
+  },
+  "A|pi=0.4|delta=0.2|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.614,
+   "power_p05": 0.26
+  },
+  "A|pi=0.4|delta=0.2|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.62,
+   "power_p05": 0.545
+  },
+  "A|pi=0.4|delta=0.2|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.624,
+   "power_p05": 0.12
+  },
+  "A|pi=0.4|delta=0.2|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.735,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.2|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.741,
+   "power_p05": 0.8
+  },
+  "A|pi=0.4|delta=0.2|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.738,
+   "power_p05": 0.99
+  },
+  "A|pi=0.4|delta=0.2|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.741,
+   "power_p05": 0.35
+  },
+  "A|pi=0.4|delta=0.3|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.716,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.3|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.724,
+   "power_p05": 0.7
+  },
+  "A|pi=0.4|delta=0.3|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.722,
+   "power_p05": 0.97
+  },
+  "A|pi=0.4|delta=0.3|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.727,
+   "power_p05": 0.285
+  },
+  "A|pi=0.4|delta=0.3|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.935,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.3|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.932,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.3|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.936,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.3|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.942,
+   "power_p05": 0.93
+  },
+  "A|pi=0.4|delta=0.3|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.655,
+   "power_p05": 0.975
+  },
+  "A|pi=0.4|delta=0.3|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.652,
+   "power_p05": 0.44
+  },
+  "A|pi=0.4|delta=0.3|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.661,
+   "power_p05": 0.785
+  },
+  "A|pi=0.4|delta=0.3|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.666,
+   "power_p05": 0.21
+  },
+  "A|pi=0.4|delta=0.3|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.816,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.3|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.813,
+   "power_p05": 0.93
+  },
+  "A|pi=0.4|delta=0.3|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.81,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.3|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.811,
+   "power_p05": 0.52
+  },
+  "A|pi=0.4|delta=0.5|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.722,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.716,
+   "power_p05": 0.73
+  },
+  "A|pi=0.4|delta=0.5|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.728,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.725,
+   "power_p05": 0.32
+  },
+  "A|pi=0.4|delta=0.5|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.947,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.951,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.945,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.949,
+   "power_p05": 0.945
+  },
+  "A|pi=0.4|delta=0.5|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.687,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.679,
+   "power_p05": 0.54
+  },
+  "A|pi=0.4|delta=0.5|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.691,
+   "power_p05": 0.92
+  },
+  "A|pi=0.4|delta=0.5|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.692,
+   "power_p05": 0.23
+  },
+  "A|pi=0.4|delta=0.5|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.881,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.877,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.876,
+   "power_p05": 1.0
+  },
+  "A|pi=0.4|delta=0.5|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.886,
+   "power_p05": 0.785
+  },
+  "B|fragile25|10/10x3|AUROC 0.75|100": {
+   "mean_wpa": 0.612,
+   "power_p05": 0.795
+  },
+  "B|fragile25|10/10x3|AUROC 0.75|20": {
+   "mean_wpa": 0.622,
+   "power_p05": 0.28
+  },
+  "B|fragile25|10/10x3|AUROC 0.75|50": {
+   "mean_wpa": 0.608,
+   "power_p05": 0.485
+  },
+  "B|fragile25|10/10x3|AUROC 0.75|7": {
+   "mean_wpa": 0.611,
+   "power_p05": 0.12
+  },
+  "B|fragile25|10/10x3|perfect detector|100": {
+   "mean_wpa": 0.723,
+   "power_p05": 1.0
+  },
+  "B|fragile25|10/10x3|perfect detector|20": {
+   "mean_wpa": 0.722,
+   "power_p05": 0.725
+  },
+  "B|fragile25|10/10x3|perfect detector|50": {
+   "mean_wpa": 0.724,
+   "power_p05": 0.98
+  },
+  "B|fragile25|10/10x3|perfect detector|7": {
+   "mean_wpa": 0.717,
+   "power_p05": 0.335
+  },
+  "B|fragile25|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.725,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.724,
+   "power_p05": 0.715
+  },
+  "B|fragile25|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.717,
+   "power_p05": 0.975
+  },
+  "B|fragile25|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.728,
+   "power_p05": 0.29
+  },
+  "B|fragile25|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.946,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.943,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.942,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.941,
+   "power_p05": 0.925
+  },
+  "B|fragile25|34/34x3|AUROC 0.75|100": {
+   "mean_wpa": 0.721,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x3|AUROC 0.75|20": {
+   "mean_wpa": 0.714,
+   "power_p05": 0.685
+  },
+  "B|fragile25|34/34x3|AUROC 0.75|50": {
+   "mean_wpa": 0.711,
+   "power_p05": 0.97
+  },
+  "B|fragile25|34/34x3|AUROC 0.75|7": {
+   "mean_wpa": 0.716,
+   "power_p05": 0.275
+  },
+  "B|fragile25|34/34x3|perfect detector|100": {
+   "mean_wpa": 0.936,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x3|perfect detector|20": {
+   "mean_wpa": 0.923,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x3|perfect detector|50": {
+   "mean_wpa": 0.936,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x3|perfect detector|7": {
+   "mean_wpa": 0.933,
+   "power_p05": 0.91
+  },
+  "B|fragile25|34/34x5|AUROC 0.75|100": {
+   "mean_wpa": 0.708,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x5|AUROC 0.75|20": {
+   "mean_wpa": 0.707,
+   "power_p05": 0.645
+  },
+  "B|fragile25|34/34x5|AUROC 0.75|50": {
+   "mean_wpa": 0.699,
+   "power_p05": 0.935
+  },
+  "B|fragile25|34/34x5|AUROC 0.75|7": {
+   "mean_wpa": 0.695,
+   "power_p05": 0.225
+  },
+  "B|fragile25|34/34x5|perfect detector|100": {
+   "mean_wpa": 0.913,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x5|perfect detector|20": {
+   "mean_wpa": 0.911,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x5|perfect detector|50": {
+   "mean_wpa": 0.91,
+   "power_p05": 1.0
+  },
+  "B|fragile25|34/34x5|perfect detector|7": {
+   "mean_wpa": 0.921,
+   "power_p05": 0.845
+  },
+  "B|fragile25|64/64x3|AUROC 0.75|100": {
+   "mean_wpa": 0.739,
+   "power_p05": 1.0
+  },
+  "B|fragile25|64/64x3|AUROC 0.75|20": {
+   "mean_wpa": 0.734,
+   "power_p05": 0.795
+  },
+  "B|fragile25|64/64x3|AUROC 0.75|50": {
+   "mean_wpa": 0.737,
+   "power_p05": 0.995
+  },
+  "B|fragile25|64/64x3|AUROC 0.75|7": {
+   "mean_wpa": 0.752,
+   "power_p05": 0.41
+  },
+  "B|fragile25|64/64x3|perfect detector|100": {
+   "mean_wpa": 0.973,
+   "power_p05": 1.0
+  },
+  "B|fragile25|64/64x3|perfect detector|20": {
+   "mean_wpa": 0.977,
+   "power_p05": 1.0
+  },
+  "B|fragile25|64/64x3|perfect detector|50": {
+   "mean_wpa": 0.974,
+   "power_p05": 1.0
+  },
+  "B|fragile25|64/64x3|perfect detector|7": {
+   "mean_wpa": 0.975,
+   "power_p05": 0.98
+  },
+  "B|fragile25|dev 8/6x3|AUROC 0.75|100": {
+   "mean_wpa": 0.586,
+   "power_p05": 0.585
+  },
+  "B|fragile25|dev 8/6x3|AUROC 0.75|20": {
+   "mean_wpa": 0.587,
+   "power_p05": 0.18
+  },
+  "B|fragile25|dev 8/6x3|AUROC 0.75|50": {
+   "mean_wpa": 0.581,
+   "power_p05": 0.325
+  },
+  "B|fragile25|dev 8/6x3|AUROC 0.75|7": {
+   "mean_wpa": 0.593,
+   "power_p05": 0.075
+  },
+  "B|fragile25|dev 8/6x3|perfect detector|100": {
+   "mean_wpa": 0.672,
+   "power_p05": 0.995
+  },
+  "B|fragile25|dev 8/6x3|perfect detector|20": {
+   "mean_wpa": 0.669,
+   "power_p05": 0.46
+  },
+  "B|fragile25|dev 8/6x3|perfect detector|50": {
+   "mean_wpa": 0.673,
+   "power_p05": 0.845
+  },
+  "B|fragile25|dev 8/6x3|perfect detector|7": {
+   "mean_wpa": 0.684,
+   "power_p05": 0.2
+  },
+  "B|fragile25|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.645,
+   "power_p05": 0.96
+  },
+  "B|fragile25|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.642,
+   "power_p05": 0.38
+  },
+  "B|fragile25|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.638,
+   "power_p05": 0.695
+  },
+  "B|fragile25|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.658,
+   "power_p05": 0.16
+  },
+  "B|fragile25|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.78,
+   "power_p05": 1.0
+  },
+  "B|fragile25|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.793,
+   "power_p05": 0.895
+  },
+  "B|fragile25|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.787,
+   "power_p05": 1.0
+  },
+  "B|fragile25|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.795,
+   "power_p05": 0.485
+  },
+  "B|lab-fit|10/10x3|AUROC 0.75|100": {
+   "mean_wpa": 0.553,
+   "power_p05": 0.33
+  },
+  "B|lab-fit|10/10x3|AUROC 0.75|20": {
+   "mean_wpa": 0.557,
+   "power_p05": 0.09
+  },
+  "B|lab-fit|10/10x3|AUROC 0.75|50": {
+   "mean_wpa": 0.555,
+   "power_p05": 0.23
+  },
+  "B|lab-fit|10/10x3|AUROC 0.75|7": {
+   "mean_wpa": 0.529,
+   "power_p05": 0.035
+  },
+  "B|lab-fit|10/10x3|perfect detector|100": {
+   "mean_wpa": 0.594,
+   "power_p05": 0.65
+  },
+  "B|lab-fit|10/10x3|perfect detector|20": {
+   "mean_wpa": 0.595,
+   "power_p05": 0.22
+  },
+  "B|lab-fit|10/10x3|perfect detector|50": {
+   "mean_wpa": 0.598,
+   "power_p05": 0.44
+  },
+  "B|lab-fit|10/10x3|perfect detector|7": {
+   "mean_wpa": 0.587,
+   "power_p05": 0.09
+  },
+  "B|lab-fit|34/34x2|AUROC 0.75|100": {
+   "mean_wpa": 0.684,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|34/34x2|AUROC 0.75|20": {
+   "mean_wpa": 0.687,
+   "power_p05": 0.595
+  },
+  "B|lab-fit|34/34x2|AUROC 0.75|50": {
+   "mean_wpa": 0.689,
+   "power_p05": 0.9
+  },
+  "B|lab-fit|34/34x2|AUROC 0.75|7": {
+   "mean_wpa": 0.677,
+   "power_p05": 0.19
+  },
+  "B|lab-fit|34/34x2|perfect detector|100": {
+   "mean_wpa": 0.872,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|34/34x2|perfect detector|20": {
+   "mean_wpa": 0.873,
+   "power_p05": 0.99
+  },
+  "B|lab-fit|34/34x2|perfect detector|50": {
+   "mean_wpa": 0.872,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|34/34x2|perfect detector|7": {
+   "mean_wpa": 0.858,
+   "power_p05": 0.68
+  },
+  "B|lab-fit|34/34x3|AUROC 0.75|100": {
+   "mean_wpa": 0.666,
+   "power_p05": 0.98
+  },
+  "B|lab-fit|34/34x3|AUROC 0.75|20": {
+   "mean_wpa": 0.665,
+   "power_p05": 0.475
+  },
+  "B|lab-fit|34/34x3|AUROC 0.75|50": {
+   "mean_wpa": 0.668,
+   "power_p05": 0.86
+  },
+  "B|lab-fit|34/34x3|AUROC 0.75|7": {
+   "mean_wpa": 0.684,
+   "power_p05": 0.255
+  },
+  "B|lab-fit|34/34x3|perfect detector|100": {
+   "mean_wpa": 0.842,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|34/34x3|perfect detector|20": {
+   "mean_wpa": 0.837,
+   "power_p05": 0.975
+  },
+  "B|lab-fit|34/34x3|perfect detector|50": {
+   "mean_wpa": 0.842,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|34/34x3|perfect detector|7": {
+   "mean_wpa": 0.853,
+   "power_p05": 0.665
+  },
+  "B|lab-fit|34/34x5|AUROC 0.75|100": {
+   "mean_wpa": 0.652,
+   "power_p05": 0.94
+  },
+  "B|lab-fit|34/34x5|AUROC 0.75|20": {
+   "mean_wpa": 0.643,
+   "power_p05": 0.375
+  },
+  "B|lab-fit|34/34x5|AUROC 0.75|50": {
+   "mean_wpa": 0.653,
+   "power_p05": 0.79
+  },
+  "B|lab-fit|34/34x5|AUROC 0.75|7": {
+   "mean_wpa": 0.634,
+   "power_p05": 0.16
+  },
+  "B|lab-fit|34/34x5|perfect detector|100": {
+   "mean_wpa": 0.787,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|34/34x5|perfect detector|20": {
+   "mean_wpa": 0.783,
+   "power_p05": 0.9
+  },
+  "B|lab-fit|34/34x5|perfect detector|50": {
+   "mean_wpa": 0.791,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|34/34x5|perfect detector|7": {
+   "mean_wpa": 0.791,
+   "power_p05": 0.46
+  },
+  "B|lab-fit|64/64x3|AUROC 0.75|100": {
+   "mean_wpa": 0.733,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|64/64x3|AUROC 0.75|20": {
+   "mean_wpa": 0.743,
+   "power_p05": 0.79
+  },
+  "B|lab-fit|64/64x3|AUROC 0.75|50": {
+   "mean_wpa": 0.731,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|64/64x3|AUROC 0.75|7": {
+   "mean_wpa": 0.746,
+   "power_p05": 0.31
+  },
+  "B|lab-fit|64/64x3|perfect detector|100": {
+   "mean_wpa": 0.969,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|64/64x3|perfect detector|20": {
+   "mean_wpa": 0.969,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|64/64x3|perfect detector|50": {
+   "mean_wpa": 0.969,
+   "power_p05": 1.0
+  },
+  "B|lab-fit|64/64x3|perfect detector|7": {
+   "mean_wpa": 0.97,
+   "power_p05": 0.975
+  },
+  "B|lab-fit|dev 8/6x3|AUROC 0.75|100": {
+   "mean_wpa": 0.528,
+   "power_p05": 0.16
+  },
+  "B|lab-fit|dev 8/6x3|AUROC 0.75|20": {
+   "mean_wpa": 0.533,
+   "power_p05": 0.055
+  },
+  "B|lab-fit|dev 8/6x3|AUROC 0.75|50": {
+   "mean_wpa": 0.531,
+   "power_p05": 0.105
+  },
+  "B|lab-fit|dev 8/6x3|AUROC 0.75|7": {
+   "mean_wpa": 0.525,
+   "power_p05": 0.035
+  },
+  "B|lab-fit|dev 8/6x3|perfect detector|100": {
+   "mean_wpa": 0.565,
+   "power_p05": 0.425
+  },
+  "B|lab-fit|dev 8/6x3|perfect detector|20": {
+   "mean_wpa": 0.563,
+   "power_p05": 0.12
+  },
+  "B|lab-fit|dev 8/6x3|perfect detector|50": {
+   "mean_wpa": 0.569,
+   "power_p05": 0.26
+  },
+  "B|lab-fit|dev 8/6x3|perfect detector|7": {
+   "mean_wpa": 0.555,
+   "power_p05": 0.075
+  },
+  "B|lab-fit|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.567,
+   "power_p05": 0.415
+  },
+  "B|lab-fit|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.576,
+   "power_p05": 0.145
+  },
+  "B|lab-fit|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.564,
+   "power_p05": 0.23
+  },
+  "B|lab-fit|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.584,
+   "power_p05": 0.095
+  },
+  "B|lab-fit|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.644,
+   "power_p05": 0.92
+  },
+  "B|lab-fit|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.639,
+   "power_p05": 0.365
+  },
+  "B|lab-fit|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.639,
+   "power_p05": 0.725
+  },
+  "B|lab-fit|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.632,
+   "power_p05": 0.155
+  },
+  "C|dev-fit|34/34x3|AUROC 0.75|100": {
+   "mean_wpa": 0.705,
+   "power_p05": 1.0
+  },
+  "C|dev-fit|34/34x3|AUROC 0.75|20": {
+   "mean_wpa": 0.704,
+   "power_p05": 0.65
+  },
+  "C|dev-fit|34/34x3|AUROC 0.75|50": {
+   "mean_wpa": 0.707,
+   "power_p05": 0.945
+  },
+  "C|dev-fit|34/34x3|AUROC 0.75|7": {
+   "mean_wpa": 0.701,
+   "power_p05": 0.245
+  },
+  "C|dev-fit|34/34x3|perfect detector|100": {
+   "mean_wpa": 0.912,
+   "power_p05": 1.0
+  },
+  "C|dev-fit|34/34x3|perfect detector|20": {
+   "mean_wpa": 0.913,
+   "power_p05": 0.995
+  },
+  "C|dev-fit|34/34x3|perfect detector|50": {
+   "mean_wpa": 0.913,
+   "power_p05": 1.0
+  },
+  "C|dev-fit|34/34x3|perfect detector|7": {
+   "mean_wpa": 0.911,
+   "power_p05": 0.85
+  },
+  "C|dev-fit|dev 8/6x3|AUROC 0.75|100": {
+   "mean_wpa": 0.563,
+   "power_p05": 0.395
+  },
+  "C|dev-fit|dev 8/6x3|AUROC 0.75|20": {
+   "mean_wpa": 0.552,
+   "power_p05": 0.095
+  },
+  "C|dev-fit|dev 8/6x3|AUROC 0.75|50": {
+   "mean_wpa": 0.571,
+   "power_p05": 0.275
+  },
+  "C|dev-fit|dev 8/6x3|AUROC 0.75|7": {
+   "mean_wpa": 0.576,
+   "power_p05": 0.08
+  },
+  "C|dev-fit|dev 8/6x3|perfect detector|100": {
+   "mean_wpa": 0.636,
+   "power_p05": 0.905
+  },
+  "C|dev-fit|dev 8/6x3|perfect detector|20": {
+   "mean_wpa": 0.629,
+   "power_p05": 0.28
+  },
+  "C|dev-fit|dev 8/6x3|perfect detector|50": {
+   "mean_wpa": 0.625,
+   "power_p05": 0.585
+  },
+  "C|dev-fit|dev 8/6x3|perfect detector|7": {
+   "mean_wpa": 0.628,
+   "power_p05": 0.17
+  },
+  "D|pi_q025=0.0|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.503,
+   "power_p05": 0.065
+  },
+  "D|pi_q025=0.0|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.501,
+   "power_p05": 0.045
+  },
+  "D|pi_q025=0.0|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.498,
+   "power_p05": 0.04
+  },
+  "D|pi_q025=0.0|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.529,
+   "power_p05": 0.045
+  },
+  "D|pi_q025=0.0|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.5,
+   "power_p05": 0.035
+  },
+  "D|pi_q025=0.0|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.504,
+   "power_p05": 0.05
+  },
+  "D|pi_q025=0.0|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.496,
+   "power_p05": 0.03
+  },
+  "D|pi_q025=0.0|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.488,
+   "power_p05": 0.045
+  },
+  "D|pi_q50=0.0398|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.565,
+   "power_p05": 0.405
+  },
+  "D|pi_q50=0.0398|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.564,
+   "power_p05": 0.14
+  },
+  "D|pi_q50=0.0398|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.559,
+   "power_p05": 0.245
+  },
+  "D|pi_q50=0.0398|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.571,
+   "power_p05": 0.085
+  },
+  "D|pi_q50=0.0398|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.625,
+   "power_p05": 0.895
+  },
+  "D|pi_q50=0.0398|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.631,
+   "power_p05": 0.32
+  },
+  "D|pi_q50=0.0398|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.632,
+   "power_p05": 0.675
+  },
+  "D|pi_q50=0.0398|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.625,
+   "power_p05": 0.095
+  },
+  "D|pi_q975=0.0895|lab 16/10x2|AUROC 0.75|100": {
+   "mean_wpa": 0.615,
+   "power_p05": 0.84
+  },
+  "D|pi_q975=0.0895|lab 16/10x2|AUROC 0.75|20": {
+   "mean_wpa": 0.607,
+   "power_p05": 0.245
+  },
+  "D|pi_q975=0.0895|lab 16/10x2|AUROC 0.75|50": {
+   "mean_wpa": 0.618,
+   "power_p05": 0.575
+  },
+  "D|pi_q975=0.0895|lab 16/10x2|AUROC 0.75|7": {
+   "mean_wpa": 0.634,
+   "power_p05": 0.12
+  },
+  "D|pi_q975=0.0895|lab 16/10x2|perfect detector|100": {
+   "mean_wpa": 0.723,
+   "power_p05": 1.0
+  },
+  "D|pi_q975=0.0895|lab 16/10x2|perfect detector|20": {
+   "mean_wpa": 0.728,
+   "power_p05": 0.75
+  },
+  "D|pi_q975=0.0895|lab 16/10x2|perfect detector|50": {
+   "mean_wpa": 0.713,
+   "power_p05": 0.965
+  },
+  "D|pi_q975=0.0895|lab 16/10x2|perfect detector|7": {
+   "mean_wpa": 0.72,
+   "power_p05": 0.28
+  }
+ }
+}

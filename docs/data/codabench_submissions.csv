@@ -1,0 +1,10 @@
+date,name,codabench_id,n_cases,correct,accuracy,method
+2026-10-09,always-true,,19,10,0.5263,"constant: every case robust (19-case val, before the Small track split)"
+2026-10-11,small-v1,975312,14,7,0.5,constant always-true + log-only GPU throughput probe
+2026-10-11,small-v2,976766,14,9,0.6429,"RA: hesitation rate + min answer-token probability, per-model normalisers frozen on train"
+2026-10-12,small-v3,,14,7,0.5,"RA + centred Min-K% familiarity (B1), global 2,700 s budget"
+2026-10-12,small-v3-1,980127,14,9,0.6429,"RA + global 2,700 s budget (small-v2's rule, B1 removed)"
+2026-10-12,small-always-false,980217,14,7,0.5,constant: every case non-robust
+2026-10-12,small-v2,980079,14,9,0.6429,"RA: hesitation rate + min answer-token probability, per-model normalisers frozen on train"
+2026-10-15,small-j1,987913,14,8,0.5714,"V: gpt-oss-120b judge, mean P(yes) on S1 and S2"
+2026-10-15,small-vj5,989130,14,7,0.5,"equal-weight mean of z-scored RA, V and answer agreement"

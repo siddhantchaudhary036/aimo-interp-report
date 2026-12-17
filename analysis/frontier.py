@@ -27,7 +27,9 @@ WU = HERE.parent
 sys.path.insert(0, str(WU / "robustlabel"))
 import labelmech as lm  # noqa: E402
 
-OUT = WU / "out"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
 LO, HI, T = 0.10, 0.25, 0.175
 LABEL = (16, [10, 10])
 

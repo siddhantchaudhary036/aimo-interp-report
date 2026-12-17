@@ -21,17 +21,23 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+if paths.RELEASE:  # needs inputs we do not release; its outputs are in outputs/
+    paths.need(None, "raw per-sample feature chunks and the lab's feature tables")
 HERE = Path(__file__).resolve().parent
 WU = HERE.parent
 WORK = WU.parent
 REPO = WORK.parent
-sys.path[:0] = [str(WU / "robustlabel"), str(WORK / "tools")]
+sys.path[:0] = [str(WU / "robustlabel"), str(paths.TOOLS)]
 import labelmech as lm  # noqa: E402
 import eval_judge as ej  # noqa: E402
 import ens_v3j1 as ev  # noqa: E402  (RA with the shipped small-v3-1 normalisers)
 
-OUT = WU / "out"
-MEG = REPO / "MEGHNA_WORK" / "experiments"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
+MEG = paths.need(REPO / "MEGHNA_WORK" / "experiments" if paths.REPO else None, "raw feature tables of the label lab")
 SEED, NBOOT, NPERM = 1234, 2000, 10000
 MODELS3 = ("Qwen/Qwen3.5-4B", "Skywork/Skywork-OR1-Math-7B", "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B")
 

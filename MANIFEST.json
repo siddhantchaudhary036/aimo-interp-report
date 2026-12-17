@@ -1,58 +1,73 @@
 [
  {
+  "path": "analysis/baselines.py",
+  "bytes": 8449,
+  "sha256": "04a9dbf60a9539a4"
+ },
+ {
   "path": "analysis/drift.py",
-  "bytes": 3854,
-  "sha256": "76ef2e09a98f9f0d"
+  "bytes": 4336,
+  "sha256": "fc2d300ba416c234"
  },
  {
   "path": "analysis/frontier.py",
-  "bytes": 5225,
-  "sha256": "d7ba74dbb7b803d2"
+  "bytes": 5422,
+  "sha256": "f88b649e811387b0"
  },
  {
   "path": "analysis/label_mechanics.py",
-  "bytes": 13060,
-  "sha256": "d74ad0dd72128042"
+  "bytes": 13632,
+  "sha256": "23e8e7e684b1392d"
  },
  {
   "path": "analysis/make_figures.py",
-  "bytes": 9561,
-  "sha256": "60485e06aed3f7f4"
+  "bytes": 12266,
+  "sha256": "6d53fe849b52044b"
  },
  {
   "path": "analysis/make_tables.py",
-  "bytes": 2346,
-  "sha256": "0283c42f758e94c2"
+  "bytes": 15516,
+  "sha256": "492a29cd876d3365"
+ },
+ {
+  "path": "analysis/paths.py",
+  "bytes": 2823,
+  "sha256": "2251267bcf20cb06"
  },
  {
   "path": "analysis/power.py",
-  "bytes": 6667,
-  "sha256": "7ac58e11f3c10bf8"
+  "bytes": 6906,
+  "sha256": "aa13350641cc2ae8"
+ },
+ {
+  "path": "analysis/power_sensitivity.py",
+  "bytes": 8686,
+  "sha256": "3dbbf0d018e62575"
  },
  {
   "path": "analysis/probe.py",
-  "bytes": 5740,
-  "sha256": "df274deca21c0b3a"
+  "bytes": 6250,
+  "sha256": "f8959beee601ee14"
  },
  {
   "path": "analysis/reader_table.py",
-  "bytes": 15609,
-  "sha256": "530bea10b4a4ab1f"
+  "bytes": 16336,
+  "sha256": "d1f6d87af7f192e4"
  },
  {
   "path": "analysis/score_judge2.py",
-  "bytes": 6267,
-  "sha256": "6cfe605e8552de3d"
+  "bytes": 6841,
+  "sha256": "0f6553df657e3d22"
  },
  {
   "path": "analysis/score_relabel.py",
-  "bytes": 4761,
-  "sha256": "9d2aa670b824337a"
+  "bytes": 4918,
+  "sha256": "dc81b92611dcdcda"
  },
  {
   "path": "analysis/within_between.py",
-  "bytes": 6930,
-  "sha256": "f8e4a367198f5f0b"
+  "bytes": 7167,
+  "sha256": "e008b095519faff5"
  },
  {
   "path": "bundles/small-j1/aimo_j_sampler.py",
@@ -161,8 +176,8 @@
  },
  {
   "path": "clean_lab/label_counts_and_posteriors.csv",
-  "bytes": 12792,
-  "sha256": "2032623f70e0e120"
+  "bytes": 12871,
+  "sha256": "59b46be61b67f8b6"
  },
  {
   "path": "clean_lab/labels.csv",
@@ -240,9 +255,79 @@
   "sha256": "1a812eb425867832"
  },
  {
+  "path": "dev_split/dev_counts.csv",
+  "bytes": 36095,
+  "sha256": "42d9b6366db16492"
+ },
+ {
   "path": "dev_split/dev_ids_labels_scores.csv",
   "bytes": 122382,
   "sha256": "765f1acb12e7460c"
+ },
+ {
+  "path": "docs/check_numbers.py",
+  "bytes": 9293,
+  "sha256": "70cae130ceb2ec62"
+ },
+ {
+  "path": "docs/data/build_submissions_csv.py",
+  "bytes": 3130,
+  "sha256": "79f723673cfc8e80"
+ },
+ {
+  "path": "docs/data/codabench_submissions.csv",
+  "bytes": 982,
+  "sha256": "7e612c1dc7938617"
+ },
+ {
+  "path": "docs/data/derive_numbers.py",
+  "bytes": 3901,
+  "sha256": "8bc52605e851f913"
+ },
+ {
+  "path": "docs/data/derived_numbers.json",
+  "bytes": 1071,
+  "sha256": "c3b7ed1398a7f27d"
+ },
+ {
+  "path": "docs/extended-report.md",
+  "bytes": 67596,
+  "sha256": "41c3d3c0eba95e89"
+ },
+ {
+  "path": "docs/figures/fig_forest.png",
+  "bytes": 87690,
+  "sha256": "a3190a78d2c7dfcf"
+ },
+ {
+  "path": "docs/figures/fig_label_example.png",
+  "bytes": 68715,
+  "sha256": "1a398d679c173534"
+ },
+ {
+  "path": "docs/figures/fig_label_noise.png",
+  "bytes": 88432,
+  "sha256": "17ad3c737e74d4d2"
+ },
+ {
+  "path": "docs/figures/fig_positive_control.png",
+  "bytes": 46395,
+  "sha256": "41d28e0ddae4427f"
+ },
+ {
+  "path": "docs/figures/fig_power.png",
+  "bytes": 88491,
+  "sha256": "7832287dada3fdf6"
+ },
+ {
+  "path": "docs/figures/fig_timeline.png",
+  "bytes": 44114,
+  "sha256": "755544ea40a85ce8"
+ },
+ {
+  "path": "docs/figures/make_report_figures.py",
+  "bytes": 11545,
+  "sha256": "7f9703bf367eebe1"
  },
  {
   "path": "gpu/data/labels_meghna.csv",
@@ -295,6 +380,11 @@
   "sha256": "6afba647546ce362"
  },
  {
+  "path": "outputs/baselines.json",
+  "bytes": 4601,
+  "sha256": "d83e84283457406c"
+ },
+ {
   "path": "outputs/cases_lab.csv",
   "bytes": 51311,
   "sha256": "4521f6bb464fb6b0"
@@ -311,8 +401,8 @@
  },
  {
   "path": "outputs/drift_cases.csv",
-  "bytes": 35992,
-  "sha256": "55ad908f205d6806"
+  "bytes": 36302,
+  "sha256": "7a7bfd143160cf07"
  },
  {
   "path": "outputs/frontier.json",
@@ -361,8 +451,8 @@
  },
  {
   "path": "outputs/lab_rows_mechanics.csv",
-  "bytes": 12792,
-  "sha256": "2032623f70e0e120"
+  "bytes": 12871,
+  "sha256": "59b46be61b67f8b6"
  },
  {
   "path": "outputs/label_mechanics.json",
@@ -370,9 +460,19 @@
   "sha256": "d73bc721098b4ed1"
  },
  {
+  "path": "outputs/pi_bootstrap.json",
+  "bytes": 2305,
+  "sha256": "ea6f815dd0be2d89"
+ },
+ {
   "path": "outputs/power.json",
   "bytes": 11541,
   "sha256": "9cdaba748fe57944"
+ },
+ {
+  "path": "outputs/power_sensitivity.json",
+  "bytes": 46975,
+  "sha256": "9e30451197710d19"
  },
  {
   "path": "outputs/probe_case_scores.csv",
@@ -446,18 +546,23 @@
  },
  {
   "path": "README.md",
-  "bytes": 5534,
-  "sha256": "1e2fe37fa33b45b5"
+  "bytes": 26666,
+  "sha256": "099814cba8196c7c"
  },
  {
   "path": "report.pdf",
-  "bytes": 183324,
-  "sha256": "35a82be72cb9e337"
+  "bytes": 227245,
+  "sha256": "3b018cfec9e4b5e4"
  },
  {
   "path": "robustlabel/labelmech.py",
   "bytes": 14398,
   "sha256": "e7ff2e61ef1f00a4"
+ },
+ {
+  "path": "training/data/train_small_max_drop.csv",
+  "bytes": 1651,
+  "sha256": "4697593d30c52a34"
  },
  {
   "path": "training/experiments/J1-FINAL/constants.json",

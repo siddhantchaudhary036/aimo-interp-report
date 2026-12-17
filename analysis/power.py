@@ -23,6 +23,7 @@ with the true class, among labelled cases) in each world.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +31,9 @@ import pandas as pd
 from scipy.stats import norm, rankdata
 
 WU = Path(__file__).resolve().parent.parent
-OUT = WU / "out"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
 RNG = np.random.default_rng(1234)
 LO, HI = 0.10, 0.25
 WORLDS = {"lab-fit": (0.044, 0.50), "fragile25": (0.25, 0.30)}

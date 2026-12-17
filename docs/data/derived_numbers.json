@@ -1,0 +1,52 @@
+{
+  "dev_cases": 180,
+  "dev_never_solved": 45,
+  "dev_never_solved_labelled_robust": 45,
+  "dev_problem_only_judge_spread": {
+    "qwen_Q3": {
+      "n_problems": 60,
+      "n_problems_with_spread": 4,
+      "max_spread": 0.0261
+    },
+    "oss_Q3": {
+      "n_problems": 60,
+      "n_problems_with_spread": 0,
+      "max_spread": 0.0
+    }
+  },
+  "dev_auroc_rank": [
+    {
+      "reader": "qwen_Q3",
+      "auroc": 0.72
+    },
+    {
+      "reader": "agree",
+      "auroc": 0.665
+    },
+    {
+      "reader": "oss_S1",
+      "auroc": 0.631
+    }
+  ],
+  "dev_n_readers_tested": 32,
+  "dev_n_nominal_p05": 3,
+  "lab_n_readers_tested": 33,
+  "lab_n_nominal_p05": 0,
+  "retest": {
+    "first_nonrobust": 7,
+    "nonrobust_repeated": 3,
+    "first_robust": 11,
+    "robust_repeated": 8,
+    "problems": 7,
+    "problems_still_mixed": 4
+  },
+  "ledger": {
+    "entries": 32,
+    "total": 71.13,
+    "siddhant_entries": 18,
+    "siddhant": 24.9,
+    "meghna_entries": 14,
+    "meghna": 46.23,
+    "report_gpu_runs": 7.58
+  }
+}

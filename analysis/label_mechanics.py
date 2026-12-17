@@ -25,10 +25,12 @@ REPO = WORK.parent
 sys.path.insert(0, str(WU / "robustlabel"))
 import labelmech as lm  # noqa: E402
 
-OUT = WU / "out"
-LAB = REPO / "MEGHNA_WORK" / "experiments" / "03-label-lab" / "labels.csv"
-DEV = REPO / "MEGHNA_WORK" / "experiments" / "03-label-lab" / "development_split.csv"
-TRAIN = WORK / "data" / "train-main-v2" / "rows_small.jsonl"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
+LAB = paths.LAB_LABELS
+DEV = paths.DEV_SPLIT
+TRAIN = paths.TRAIN_MAX_DROP
 LO, HI = 0.10, 0.25
 
 
@@ -42,6 +44,9 @@ def lab_counts() -> pd.DataFrame:
 
 
 def dev_counts() -> pd.DataFrame:
+    if not DEV.exists():  # released archive: per-condition counts only (no leaked problem texts)
+        d = pd.read_csv(paths.need(paths.DEV_COUNTS, "dev per-condition counts"))
+        return d[~d["base_zero"].astype(bool)].copy()
     d = pd.read_csv(DEV)
     d = d[~d["base_zero"]].copy()
     d["c0"] = (d["base_acc"] * 8).round().astype(int)
@@ -237,8 +242,11 @@ def main() -> int:
     res["dev"]["oracle_ceiling"] = oracle_ceiling(dev)
     dev.to_csv(OUT / "dev_rows_mechanics.csv", index=False, lineterminator="\n")
 
-    tr = [json.loads(l) for l in TRAIN.read_text(encoding="utf-8").splitlines() if l.strip()]
-    vals = [float(r["max_drop"]) for r in tr if r.get("max_drop") not in (None, "", "None")]
+    if TRAIN.suffix == ".csv":
+        vals = pd.read_csv(TRAIN)["max_drop"].dropna().astype(float).tolist()
+    else:
+        tr = [json.loads(l) for l in TRAIN.read_text(encoding="utf-8").splitlines() if l.strip()]
+        vals = [float(r["max_drop"]) for r in tr if r.get("max_drop") not in (None, "", "None")]
     res["train_recipe_lattice"] = recipe_lattice(vals)
     res["curves"] = curves()
     res["calculator"] = calculator()

@@ -19,8 +19,10 @@ WORK = WU.parent
 sys.path.insert(0, str(WU / "robustlabel"))
 import labelmech as lm  # noqa: E402
 
-OUT = WU / "out"
-RAW = WORK / "data" / "modal" / "RUN-S-086"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
+RAW = paths.RETEST_RAW
 CATS = ["robust", "spurious", "unlabeled"]
 
 

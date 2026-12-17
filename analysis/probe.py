@@ -18,14 +18,20 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+if paths.RELEASE:  # needs inputs we do not release; its outputs are in outputs/
+    paths.need(None, "residual states from gpu/modal_states2.py")
 HERE = Path(__file__).resolve().parent
 WU = HERE.parent
 WORK = WU.parent
 sys.path[:0] = [str(HERE)]
 import reader_table as rtab  # noqa: E402
 
-OUT = WU / "out"
-ST = WORK / "data" / "modal" / "RUN-S-080" / "states_v2"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
+ST = paths.need(WORK / "data" / "modal" / "RUN-S-080" / "states_v2" if paths.WORK else None, "residual states from gpu/modal_states2.py")
 MODELS = ("Qwen/Qwen3.5-4B", "Skywork/Skywork-OR1-Math-7B", "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B")
 POS, DEP = 3, 1          # position 4096, depth 0.50 (pre-registered)
 SEED = 1234

@@ -13,15 +13,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+if paths.RELEASE:  # needs inputs we do not release; its outputs are in outputs/
+    paths.need(None, "clean-lab traces and raw judge prompts from gpu/modal_judge2.py")
 HERE = Path(__file__).resolve().parent
 WU = HERE.parent
 WORK = WU.parent
-sys.path[:0] = [str(WORK / "judge"), str(HERE)]
+sys.path[:0] = [str(paths.JUDGE), str(HERE)]
 import judge_v1 as jv  # noqa: E402
 import reader_table as rtab  # noqa: E402
 
-OUT = WU / "out"
-RUN = WORK / "data" / "modal" / "RUN-S-079" / "RUN-S-079"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
+RUN = paths.need(WORK / "data" / "modal" / "RUN-S-079" / "RUN-S-079" if paths.WORK else None, "raw judge answers and clean-lab traces from gpu/modal_judge2.py")
 JUDGES = {"qwen": "Qwen__Qwen3.5-4B", "oss": "openai__gpt-oss-120b"}
 TAU_V, TAU_RA = 0.119826407399, 0.388566004546
 SEED = 1234

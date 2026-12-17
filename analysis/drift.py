@@ -16,13 +16,19 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+if paths.RELEASE:  # needs inputs we do not release; its outputs are in outputs/
+    paths.need(None, "the Codabench ingestion log of small-v3-1")
 HERE = Path(__file__).resolve().parent
 WU = HERE.parent
 WORK = WU.parent
-sys.path[:0] = [str(WORK / "tools")]
+sys.path[:0] = [str(paths.TOOLS)]
 import ens_v3j1 as ev  # noqa: E402
 
-OUT = WU / "out"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
 NM, TAU = ev.NM, ev.TAU_RA
 
 
@@ -41,7 +47,7 @@ def zcols(df: pd.DataFrame) -> pd.DataFrame:
 
 def val_cases() -> pd.DataFrame:
     rows = []
-    p = WORK / "SUBMISSION_LOGS" / "small-v3-1-small" / "ingestion_stdout.txt"
+    p = paths.need(WORK / "SUBMISSION_LOGS" / "small-v3-1-small" / "ingestion_stdout.txt" if paths.WORK else None, "Codabench ingestion log of small-v3-1")
     for line in p.read_text(encoding="utf-8").splitlines():
         m = re.search(r"\] case model_id=(\S+) case=(\S+) pred=(\S+) path=(\S+) score=(\S+).*?agree=(\S+) wait=(\S+) "
                       r"ansminp=(\S+)", line)
@@ -62,7 +68,7 @@ def main() -> int:
     tr = pd.read_csv(OUT / "cases_train.csv")
     sets["train (fit set)"] = tr
     sets["clean lab"] = pd.read_csv(OUT / "cases_lab.csv")
-    sets["dev split"] = pd.read_csv(OUT / "cases_dev.csv")
+    sets["dev split"] = pd.read_csv(paths.cases("dev"))
     v = val_cases()
     sets["Codabench val"] = v
     res, allrows = {}, []

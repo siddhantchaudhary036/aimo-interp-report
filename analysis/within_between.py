@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import warnings
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -56,7 +57,9 @@ def logit_cluster(y: np.ndarray, X: np.ndarray, groups: np.ndarray, ridge: float
     p = 2 * (1 - norm.cdf(np.abs(b / se)))
     return b, se, p
 WU = Path(__file__).resolve().parent.parent
-OUT = WU / "out"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paths  # noqa: E402
+OUT = paths.OUT
 RNG = np.random.default_rng(1234)
 SIGN = {"agree": 1, "ansminp": 1, "RA": 1, "oss_V": 1, "oss_Q1": 1, "oss_Q2": 1, "qwen_Q1": 1, "qwen_Q2": 1,
         "probe": 1, "T5": -1, "acc4k": 1, "oss_S2": 1, "R3": 1}
@@ -132,7 +135,7 @@ def main() -> int:
         P = pd.read_csv(pr, dtype={"case_id": str})
         res["positive_control"]["probe"] = levels(P.rename(columns={"p": "probe"}), "probe")
     for name in ("lab", "dev"):
-        df = pd.read_csv(OUT / f"cases_{name}.csv", dtype={"case_id": str, "problem_id": str})
+        df = pd.read_csv(paths.cases(name), dtype={"case_id": str, "problem_id": str})
         res["mundlak"][name] = {c: mundlak(df, c) for c in SIGN if c in df}
     (OUT / "within_between.json").write_text(json.dumps(res, indent=1, default=float), encoding="utf-8")
     print(json.dumps(res["positive_control"], indent=1))

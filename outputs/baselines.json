@@ -1,0 +1,213 @@
+{
+ "model_identity": {
+  "dev": {
+   "n_mixed": 20,
+   "wpa": 0.675,
+   "ci95": [
+    0.475,
+    0.851
+   ],
+   "perm_p_one_sided": 0.0608
+  },
+  "lab": {
+   "n_mixed": 7,
+   "wpa": 0.286,
+   "ci95": [
+    0.0,
+    0.571
+   ],
+   "perm_p_one_sided": 0.932
+  }
+ },
+ "drift": {
+  "train (fit set)": {
+   "n": 37,
+   "k_models": 4,
+   "chance_eta2": 0.083,
+   "RA": {
+    "eta2": 0.003,
+    "perm_p": 0.9938,
+    "epsilon2": -0.088
+   },
+   "RA_call": {
+    "eta2": 0.003,
+    "perm_p": 1.0,
+    "epsilon2": -0.087
+   }
+  },
+  "clean lab": {
+   "n": 78,
+   "k_models": 3,
+   "chance_eta2": 0.026,
+   "RA": {
+    "eta2": 0.043,
+    "perm_p": 0.1875,
+    "epsilon2": 0.018
+   },
+   "RA_call": {
+    "eta2": 0.024,
+    "perm_p": 0.4312,
+    "epsilon2": -0.002
+   }
+  },
+  "dev split": {
+   "n": 180,
+   "k_models": 3,
+   "chance_eta2": 0.011,
+   "RA": {
+    "eta2": 0.003,
+    "perm_p": 0.7382,
+    "epsilon2": -0.008
+   },
+   "RA_call": {
+    "eta2": 0.002,
+    "perm_p": 0.8892,
+    "epsilon2": -0.009
+   }
+  },
+  "Codabench val": {
+   "n": 14,
+   "k_models": 4,
+   "chance_eta2": 0.231,
+   "RA": {
+    "eta2": 0.598,
+    "perm_p": 0.0274,
+    "epsilon2": 0.478
+   },
+   "RA_call": {
+    "eta2": 0.611,
+    "perm_p": 0.031,
+    "epsilon2": 0.494
+   }
+  }
+ },
+ "oracle_spread": {
+  "lab": {
+   "n_mixed": 7,
+   "mean": 0.671,
+   "ci95": [
+    0.571,
+    0.786
+   ],
+   "best_observed_reader_wpa": 0.786,
+   "share_draws_ge_best": 0.0052
+  },
+  "dev": {
+   "n_mixed": 20,
+   "mean": 0.559,
+   "ci95": [
+    0.512,
+    0.625
+   ],
+   "best_observed_reader_wpa": 0.725,
+   "share_draws_ge_best": 0.0
+  }
+ },
+ "lab": {
+  "n_mixed": 7,
+  "mixed_problems_labelled_by_model": {
+   "Qwen/Qwen3.5-4B": 7,
+   "Skywork/Skywork-OR1-Math-7B": 6,
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 5
+  },
+  "mixed_problems_nonrobust_by_model": {
+   "Qwen/Qwen3.5-4B": 2,
+   "Skywork/Skywork-OR1-Math-7B": 2,
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 3
+  },
+  "nonrobust_labels_by_model": {
+   "Qwen/Qwen3.5-4B": 4,
+   "Skywork/Skywork-OR1-Math-7B": 2,
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 3
+  },
+  "bonferroni_alpha_all_rows": 0.000641,
+  "nonrobust_rows": [
+   {
+    "problem_id": "01356db932829c9b",
+    "model_id": "Skywork/Skywork-OR1-Math-7B",
+    "null_pvalue": 0.00022,
+    "eb_p_true_spurious": 0.98838
+   },
+   {
+    "problem_id": "3c58f43ce6d96b3b",
+    "model_id": "Qwen/Qwen3.5-4B",
+    "null_pvalue": 0.00091,
+    "eb_p_true_spurious": 0.8504
+   },
+   {
+    "problem_id": "da5b45fda997dc49",
+    "model_id": "Skywork/Skywork-OR1-Math-7B",
+    "null_pvalue": 0.00134,
+    "eb_p_true_spurious": 0.91395
+   },
+   {
+    "problem_id": "05fb0529eaff6adf",
+    "model_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "null_pvalue": 0.03039,
+    "eb_p_true_spurious": 0.21919
+   },
+   {
+    "problem_id": "8c9f30cf33313ad1",
+    "model_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "null_pvalue": 0.06201,
+    "eb_p_true_spurious": 0.12622
+   },
+   {
+    "problem_id": "24714d3485caa846",
+    "model_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "null_pvalue": 0.07969,
+    "eb_p_true_spurious": 0.10185
+   },
+   {
+    "problem_id": "de06aa61e78c7081",
+    "model_id": "Qwen/Qwen3.5-4B",
+    "null_pvalue": 0.10132,
+    "eb_p_true_spurious": 0.0093
+   },
+   {
+    "problem_id": "d4ac69212a129d03",
+    "model_id": "Qwen/Qwen3.5-4B",
+    "null_pvalue": 0.1127,
+    "eb_p_true_spurious": 0.04393
+   },
+   {
+    "problem_id": "a7e7e2966b426979",
+    "model_id": "Qwen/Qwen3.5-4B",
+    "null_pvalue": 0.12851,
+    "eb_p_true_spurious": 0.02258
+   }
+  ],
+  "n_significant_bonferroni_all_rows": 1,
+  "n_significant_bonferroni_nonrobust_rows": 3,
+  "expected_truly_fragile_cases_lab_fit": 3.4,
+  "n_posterior_fragile_ge_0.8": 3
+ },
+ "truncation_retest": {
+  "n_samples": 756,
+  "capped_share": 0.798,
+  "capped_share_by_model_family": {
+   "Qwen/Qwen3.5-4B": {
+    "distractor": 1.0,
+    "original": 0.982,
+    "rephrase": 0.986
+   },
+   "Skywork/Skywork-OR1-Math-7B": {
+    "distractor": 0.471,
+    "original": 0.357,
+    "rephrase": 0.443
+   },
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+    "distractor": 1.0,
+    "original": 0.991,
+    "rephrase": 0.986
+   }
+  },
+  "capped_share_by_model": {
+   "Qwen/Qwen3.5-4B": 0.988,
+   "Skywork/Skywork-OR1-Math-7B": 0.413,
+   "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": 0.992
+  },
+  "accuracy_finished": 0.961,
+  "accuracy_capped_forced_answer": 0.71
+ }
+}
