@@ -71,9 +71,6 @@ The organisers' test recipe is unpublished, and we make no claim about it.
 
 ### 1. A metric that gives no credit for problem difficulty: within-problem pairwise accuracy (WPA)
 
-> **Source paper: to be added.** We learned the within-problem pairwise idea from a published paper; its title and
-> link go here before this repository is public.
-
 The idea is to compare cases only *within the same problem*. On each problem that has at least one robust and one
 non-robust case, take every (robust, non-robust) pair and ask whether the reader scores the robust one higher: 1 if
 yes, 0.5 for a tie, 0 if no. Average over pairs within a problem, then over problems, each problem weighing the same.

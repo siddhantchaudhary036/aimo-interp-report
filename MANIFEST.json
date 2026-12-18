@@ -291,8 +291,8 @@
  },
  {
   "path": "docs/extended-report.md",
-  "bytes": 67596,
-  "sha256": "41c3d3c0eba95e89"
+  "bytes": 66570,
+  "sha256": "75227e78d4946f8a"
  },
  {
   "path": "docs/figures/fig_forest.png",
@@ -546,8 +546,8 @@
  },
  {
   "path": "README.md",
-  "bytes": 26666,
-  "sha256": "099814cba8196c7c"
+  "bytes": 26155,
+  "sha256": "78a9d7a671006a0f"
  },
  {
   "path": "report.pdf",

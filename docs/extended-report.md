@@ -311,12 +311,9 @@ z-scoring has a cost: after it, a problem-only feature is no longer constant wit
 scores are shifted and scaled differently. That is why gpt-oss's Q3 scores 0.214 <!-- outputs/reader_table.csv: dataset=lab, reader=oss_Q3 > wpa -->
 z-scored on the lab while its raw WPA is exactly 0.5. We report both.
 
-### 4.4 Where WPA came from
+### 4.4 What we built on top of WPA
 
-> **Pending: the source paper.** We learned within-problem pairwise accuracy from a paper whose citation we have not
-> yet added here. This subsection will say what we took from it once the reference is filled in.
-
-What we built on top of the metric, and why:
+What we added to the metric, and why:
 
 | Addition | What it does | Why we needed it |
 |---|---|---|
